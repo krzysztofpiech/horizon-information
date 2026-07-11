@@ -1,0 +1,2 @@
+# Add one line after committing the frozen PDF, in the form:
+# <sha256>  Michalski_Dragan_2026_arXiv_2512.24424v2.pdf
