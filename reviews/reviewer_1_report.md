@@ -8,7 +8,7 @@
 - Primary field: AI reviewer (Claude, Anthropic). Working knowledge of relativistic quantum information (Rindler/Unruh physics, localized detection, Unruh–DeWitt detectors) and continuous-variable quantum information (Gaussian states, state discrimination, trace-norm estimates), literature to January 2026.
 - Relevant methods: Gaussian covariance formalism, Helstrom/Chernoff discrimination theory, Fock-truncation numerics, variational mode optimization.
 - Conflicts of interest: none.
-- **Disclosure of access limitation:** the full text of arXiv:2512.24424 was not retrievable from the review environment (network policy blocks arXiv). This review relies on the paper's abstract, the repository's detailed equation map (`01_source_paper/paper_map.md`), and independent knowledge of the surrounding literature. Equation-level verification is in any case a Stage 1 task, not a Stage 0 task; nothing in this review depends on unverified numerical values, and where a source-paper number is used (e.g. \(p_{e,\min}\lesssim 0.22\)) it is flagged as unaudited.
+- **Disclosure of access limitation (superseded):** the initial review was written without access to the full text of arXiv:2512.24424 (network policy blocked arXiv), relying on the abstract, the repository's equation map, and the surrounding literature. The full text (v2, dated 2026-07-08) was subsequently provided and the review was verified against it — see the **Addendum** at the end of this report. The recommendation is unchanged; one technical remark is corrected there.
 
 ## Materials reviewed
 
@@ -21,7 +21,7 @@
 - [x] `00_project/glossary.md`
 - [x] `01_source_paper/paper_map.md`, `01_source_paper/references.bib`
 - [x] `reviews/stage_0_memorandum.md`
-- [x] Source paper arXiv:2512.24424 — abstract and secondary sources only (see disclosure above)
+- [x] Source paper arXiv:2512.24424v2 — full text (initially abstract only; full text verified afterwards, see Addendum)
 
 ---
 
@@ -67,7 +67,7 @@ and multi-mode detectors can strictly beat any single mode. "Maximum operational
 - Conjecture C-004 (optimal mode lies in the noise-weighted span of the exterior projections of \(\phi_A,\phi_A^*,\phi_B,\phi_B^*\)) is very plausibly a *provable first-order theorem*, reducing the infinite-dimensional optimization to an explicit ≤4-real-parameter problem. **Prove or refute this first.** If true, it is the core theorem of Paper 1; if false, the counterexample is itself informative.
 - The abstract optimization mathematics is standard. The novelty budget must therefore be spent on (i) the physically constrained class, (ii) exact/controlled discrimination, and (iii) the horizon phenomenology — not on the variational formalism itself.
 
-**A useful structural observation.** The separable output covariance is thermal, \(\sigma_s \propto \mathbb 1\), hence invariant under phase rotations; a single rotation therefore diagonalizes \(\sigma\) while fixing \(\sigma_s\). The discrimination pair reduces, for every detector mode, to **(thermal state) vs (squeezed thermal state with aligned principal axes)**. This (a) simplifies the trace-distance computation (one squeezing parameter and two symplectic eigenvalues), and (b) sharpens the novelty search: the question "has one-mode thermal vs squeezed-thermal Helstrom discrimination been computed?" is much more searchable than the general problem. It plausibly has been treated at least numerically in the squeezing-verification / quantum-illumination-adjacent literature; this must be checked before novelty claims (see §3).
+**A useful structural observation** *(route corrected after full-text verification — see Addendum item 3)*. The separable output covariance \(\sigma_s\) (paper's Eq. (14)) is a general zero-mean one-mode Gaussian, not a thermal \(\propto\mathbb 1\) matrix. Nevertheless the reduction holds in full generality: Williamson-transform \(\sigma_s\) to \(\nu\mathbb 1\) with a symplectic \(S\); a further rotation (which preserves \(\nu\mathbb 1\)) then diagonalizes \(S\sigma S^{\mathsf T}\). For *every* detector mode the discrimination pair therefore reduces, by a common Gaussian unitary, to **(thermal state) vs (squeezed thermal state with aligned principal axes)**. This (a) simplifies the trace-distance computation (one squeezing parameter and two symplectic eigenvalues), and (b) sharpens the novelty search: the question "has one-mode thermal vs squeezed-thermal Helstrom discrimination been computed?" is much more searchable than the general problem. It plausibly has been treated at least numerically in the squeezing-verification / quantum-illumination-adjacent literature; this must be checked before novelty claims (see §3). Note this is exactly the memorandum's WP2 "alternative route", which should be promoted from alternative to the default first step.
 
 ### 3. Novelty
 
@@ -146,6 +146,22 @@ A single coherent paper containing: (i) the admissible-class definition with the
 ## Suggested next step
 
 A 1–2 week targeted prior-art check on the two novelty threats (Required change 3), concurrently with drafting the precise definition of \(\mathcal C\) (Required changes 1–2). If both threats clear, proceed to Stage 1 (source-paper audit) exactly as roadmapped; the decision gate in `roadmap.md` Stage 0 is then satisfied from this reviewer's side.
+
+## Addendum — verification against the full text (arXiv:2512.24424v2, dated 2026-07-08)
+
+The full text was provided after the initial review. Findings:
+
+**1. The repository's equation map is accurate.** Spot-checked item by item against the paper: Eqs. (1)–(35) are mapped correctly in `01_source_paper/paper_map.md` (only the trivial Eq. (36), the Bose–Einstein distribution of Unruh particles, is unmapped). Verbatim confirmations: the detector ansatz Eq. (23) is described as "while not necessarily optimal for the discrimination task, suffices to demonstrate a finite degree of distinguishability" (confirms C-002 and Gap A); \(p_{e,\min}\lesssim 0.22\) at \(s=3\), \(N=6\), \(\Lambda = c/2L\) (Fig. 6); the localization grounding is the paper's own (it cites Paley–Wiener, Reeh–Schlieder and Hegerfeldt explicitly), matching §1 of this review; the open Zenodo dataset exists (10.5281/zenodo.20801173), so audit priority 4 is actionable.
+
+**2. Fidelity convention.** The paper's Eq. (15) (Scutaru form) is the *squared-overlap* fidelity, and its Eqs. (16)–(17) are the standard fidelity bounds \(\tfrac12(1-\sqrt{1-F}) \le p_{e,\min} \le \tfrac12\sqrt F\). At the sweet spot, \(p\le\tfrac12\sqrt F = 0.22\) gives \(F\approx 0.19\). The FvG-window statement in §5 is unchanged: \(p_{e,\min}\in[\approx 0.05,\ 0.22]\), a factor ≳4 of ignorance. The weak-tail scaling argument is also confirmed structurally: by Eqs. (13)–(14), the covariance difference is *exactly* the \(2\sinh(2s)\) cross block, bilinear in the (Alice)×(Bob) overlaps — so \(\Delta\rho = \Theta(\varepsilon)\) with \(\alpha,\alpha'=O(\varepsilon)\), while \(1-F=\Theta(\varepsilon^2)\), as claimed.
+
+**3. Correction to this review (§2, structural observation).** \(\sigma_s\) in Eq. (14) is *not* \(\propto\mathbb 1\): it retains the \(\sinh^2 s\) local terms (including \(\alpha\)-tail and Bogoliubov \(\beta'\) contributions) and an off-diagonal \(2\,\mathrm{Im}(\beta\beta'+\alpha\alpha')\) term. The claimed normal form (thermal vs squeezed-thermal, aligned axes) survives in full generality, but via Williamson + rotation rather than a single rotation. The novelty-search implication and the computational simplification are unchanged — in fact strengthened, since the reduction now applies to any zero-mean one-mode pair.
+
+**4. The optimization target is sharper than the memorandum states.** Eq. (23) reveals that the source detector is the *equal-weight* superposition of the region-I projections of \(\phi_A\) (left-moving sector, \(k<-\Lambda\)) and \(\phi_B\) (right-moving sector, \(k>\Lambda\)); the paper notes (its Ref. [40]) that left- and right-movers decompose into disjoint Rindler sectors, so the two components are orthogonal. The minimal nontrivial optimization family is therefore explicit: \(\psi_R(c_A,c_B) = c_A\,\hat\psi_A + c_B\,\hat\psi_B\) with \(|c_A|^2+|c_B|^2=1\), plus Unruh-noise-weighted spectral reshaping within each sector. This family strictly contains the source ansatz \((c_A=c_B\) up to normalization), so optimizing over it yields a guaranteed, easily quantifiable improvement result — or a proof that equal weighting is optimal, which would be equally publishable content. This makes conjecture C-004 still more plausible and lowers the risk of WP3 substantially. Recommend recording this family in the memorandum as the WP3 starting point.
+
+**5. Interpretation discipline.** The paper's conclusions ("this does not imply any violation of causality or signal transmission…") are aligned with the repository's restraint rules; no divergence found between the source paper's claims and the repo's characterization of them.
+
+**Recommendation after full-text verification: unchanged** — proceed only after the reformulation specified in Required changes 1–5.
 
 ## Confidential reviewer notes
 
