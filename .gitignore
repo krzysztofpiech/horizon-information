@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Numerical outputs
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.parquet
+
+# LaTeX build files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*~
+
+# Confidential local review material
+reviews/private/
+source_papers/private/
+
+# Generated artifacts
+build/
+dist/
