@@ -2,6 +2,16 @@
 
 This file records changes that affect reviewer instructions, file locations or scientific scope. Reviewers must read the newest entry before starting a new task.
 
+## 2026-07-11 — Frozen source PDF committed
+
+- The exact project copy of arXiv:2512.24424v2 is now available at:
+  `01_source_paper/archive/Michalski_Dragan_2026_arXiv_2512.24424v2.pdf`.
+- The file was verified against the copy supplied by the project owner.
+- SHA-256:
+  `87c5fa3bb6d763a613de0cf4b89f4b50e33e36d25d20cdfce0d65176aca208f1`.
+- File size: 530,453 bytes; 9 pages.
+- Reviewers must use this repository copy for equation-, figure- and wording-dependent work. Do not substitute a different arXiv version without an explicit project decision.
+
 ## 2026-07-11 — Stage 0 consolidation
 
 ### Repository organization
@@ -39,9 +49,8 @@ Read `reviews/REVIEW_PROTOCOL.md` before writing.
 
 ### Source paper access
 
-- A frozen copy of arXiv:2512.24424v2 is intended for `01_source_paper/archive/`.
-- Archive metadata and attribution have been added.
-- Until the PDF is committed, use the exact v2 paper supplied by the project owner.
+- Use the frozen repository copy in `01_source_paper/archive/`.
+- Archive metadata, attribution and checksum are stored in the same directory.
 - Do not review from an abstract or repository summary alone when the task depends on equations or figures.
 
 ### Current task
