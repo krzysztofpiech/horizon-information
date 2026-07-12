@@ -125,15 +125,24 @@ shrinking-grid local refinement at `nmax=800`; final candidates re-evaluated
 at `nmax=2200` with certified truncation error; half-step grid-stability check
 per `TOLERANCES.md`. Full numbers: `results/optimization.json`.
 
-**Results (final, `nmax=2200`, certified):** see the claim table at the end —
-placeholders here are filled from `results/optimization.json`:
+**Results (final, `nmax=2200`, certified, corrected quadrature):**
 
-- source detector at its fidelity minimum: D and p with certified error;
-- direct-D optimum within the two-sector family: (|c_A/c_B|, phase, aL),
-  D and p with certified error;
-- agreement/disagreement between the exact-D optimum and the fidelity/QCB
-  optimum, and whether the improvement exceeds combined numerical
-  uncertainty.
+- source detector at its fidelity minimum (aL\* = 38.700):
+  D = 0.7979891 ± 7.2×10⁻⁶ → **p = 0.1010055 ± 3.6×10⁻⁶**;
+- **direct-D optimum of the two-sector family:** aL = 28.2 ± 0.3,
+  |c_A/c_B| = 1.088 ± 0.006, phase = 0.065 ± 0.033:
+  D = 0.8278211 ± 8.1×10⁻⁶ → **p = 0.0860895 ± 4.1×10⁻⁶**
+  (−14.8 % relative to the source's best configuration; exceeds combined
+  uncertainties by > 3 orders of magnitude);
+- the direct-D optimum does **not** coincide with the fidelity/QCB working
+  point: the D-maximal acceleration (≈ 28.2) differs from the F-minimal one
+  (≈ 38.7) by ΔaL ≈ 10, and the optimal phase is small but resolved
+  (ΔD = +4.1×10⁻⁴ over phase 0, vs certificate 8.4×10⁻⁵). The provisional
+  candidate (mag 1.1, phase 0 at the F-min aL, p ≈ 0.094) was an improving
+  candidate but not the family optimum;
+- grid stability per `TOLERANCES.md`: half-step spread 3.2×10⁻⁴ in D with a
+  flat aL direction; the objective near the optimum is tabulated in
+  `results/optimization.json` (`grid_stability_half_step`).
 
 **Scope guard:** the optimum is claimed only within the stated two-sector
 reweighting family at (N=6, Λ=c/2L, s=3); nothing is claimed about spectral
@@ -214,14 +223,15 @@ in context.
 
 | Provisional claim | Retained / corrected / withdrawn | Updated value or wording | Evidence |
 |---|---|---|---|
-| (T1) Paper Figs. 4–6 reproduced | **Corrected (wording)** | "preliminary reproduction agrees with the paper's figures"; Zenodo comparison blocked from this environment, data request filed | `results/replication.json`; §C3 |
-| (T2) Sweet spot at aL = 34.375, F = 0.19901 | **Corrected (refined)** | golden-section refinement; see `results/convergence.json` `aL_star`, `F_star` | §C6.5 |
-| (T3) "Exact Helstrom" p = 0.1045 at source detector | **Corrected (terminology + certification)** | "truncated-Fock estimate with certified truncation error"; value confirmed at `nmax=2200` within certificate; see `results/optimization.json` `final.source_at_fid_min` | §C2.1, §C5 |
-| (T4) QCB p ≤ 0.1789 | **Retained** | unchanged formula; re-evaluated at refined sweet spot | `results/convergence.json` `qcb` |
-| (T5) c_A ≈ 1.1 is "best in-family" | **Corrected (method + terminology)** | direct D optimization over (mag, phase, aL) at `nmax=800→2200`; result in `results/optimization.json` `final.optimum`; described as direct-D optimum of the two-sector family with stated uncertainty | §C4 |
-| (T6) Equal-weight detector not optimal in-family | **Retained (now properly supported)** | improvement exceeds certified numerical uncertainty (see `results/optimization.json`) | §C4 |
-| (T7) Covariance error ~2×10⁻⁷ at nmax=1400 | **Corrected** | that was relative; absolute 3.4×10⁻⁵; both now tabulated per nmax | `results/convergence.json` |
-| (T8) Left-sector principal branch valid | **Retained (now properly supported)** | derivation + branch-independent x-space check at ≤3×10⁻⁸ | `DERIVATION_NOTES.md` §1; `results/xspace_check.json` |
+| (T1) Paper Figs. 4–6 reproduced | **Corrected (wording + quadrature)** | "preliminary reproduction agrees with the paper's figures" after the k-grid correction (pre-fix curves were off by up to 6.5×10⁻² in F at aL = 100); method-level comparison against the authors' notebook executed via translation, ≤ 8×10⁻⁶ agreement | `results/replication.json`, `results/notebook_comparison.json`; §C3 |
+| (T2) Sweet spot at aL = 34.375, F = 0.19901 | **Corrected (quadrature + refinement)** | **aL\* = 38.7005, F\* = 0.191240** (flat basin ≈ 35–50); provisional location was a quadrature artifact | `results/convergence.json`; §C3, §C6.3 |
+| (T3) "Exact Helstrom" p = 0.1045 at source detector | **Corrected (terminology + quadrature + certification)** | "truncated-Fock estimate with certified truncation error": **p = 0.101005 ± 0.000004** at aL\* = 38.700, n_max = 2200 | `results/convergence.json`, `results/optimization.json` `final.source_at_fid_min`; §C2.1, §C5 |
+| (T4) QCB p ≤ 0.1789 | **Corrected (quadrature)** | **p ≤ 0.173550** at the corrected working point; formula retained and benchmark-validated | `results/convergence.json` `qcb`; `results/tests_output.json` |
+| (T5) c_A ≈ 1.1, phase 0 is "best in-family" (p ≈ 0.0943) | **Corrected (method + value)** | direct-D optimization moves the optimum to **(aL = 28.2 ± 0.3, \|c_A/c_B\| = 1.088 ± 0.006, phase = 0.065 ± 0.033), p = 0.086090 ± 0.000004**; the D-optimal aL differs from the F-minimal aL by ≈ 10; provisional point was an improving candidate only | `results/optimization.json`; §C4 |
+| (T6) Equal-weight detector not optimal in-family | **Retained (now directly supported)** | −14.8 % in p vs the source's best configuration; exceeds all stated uncertainties by > 3 orders of magnitude | `results/optimization.json`; §C4 |
+| (T7) Covariance error ~2×10⁻⁷ at nmax=1400 | **Corrected** | that was relative; absolute 3.0×10⁻⁵ (corrected pipeline); both metrics tabulated per n_max | `results/convergence.json` |
+| (T8) Left-sector principal branch valid | **Retained (doubly supported)** | (i) authors' notebook uses Mathematica `Power` = principal branch; (ii) branch-independent x-space check ≤ 3.8×10⁻⁸ | `DERIVATION_NOTES.md` §1, §6a; `results/xspace_check.json` |
+| (T9, new) Provisional quadrature adequate ("convergence-checked") | **Withdrawn** | the k-grid convergence check was inadequate (range-doubling, not resolution); corrected design validated against the notebook-method reference | §C6.3; `DERIVATION_NOTES.md` §6a |
 
 ## Prohibited-action compliance
 
