@@ -2,6 +2,40 @@
 
 This file records changes that affect reviewer instructions, file locations or scientific scope. Reviewers must read the newest entry before starting a new task.
 
+## 2026-07-12 — Stage 1A independent validation opened
+
+### New provisional computation
+
+Claude produced a computational spot-check on branch `claude/github-repo-access-hw6bmg`, frozen at commit `bd7d633d6a6c56d633fad9aa5eb2c6da58a40e14`.
+
+The reported values (`p≈0.1045` for the source detector and `p≈0.0943` for a reweighted candidate) are **provisional**, not accepted project results.
+
+### Mandatory terminology
+
+Until independent validation and certified truncation control are complete, use:
+
+- `numerically converged truncated-Fock estimate`, not `exact Helstrom value`;
+- `improving candidate`, not `best in-family exact optimum`;
+- `preliminary reproduction`, not `certified replication`.
+
+### Active Stage 1A instructions
+
+Read:
+
+- `reviews/stage1a/README.md`
+- `reviews/stage1a/SPOT_CHECK_MANIFEST.md`
+- your assigned task under `reviews/stage1a/tasks/`.
+
+Unique branches and directories are mandatory:
+
+- Claude: `ai/C-stage1a-claude-author-response-v01` → `reviews/stage1a/C_claude/`
+- Kimi: `ai/K-stage1a-kimi-independent-audit-v01` → `reviews/stage1a/K_kimi/`
+- Gemini: `ai/G-stage1a-gemini-independent-replication-v01` → `reviews/stage1a/G_gemini/`
+
+Do not place new work in `reviews/reviewer_1_spot_check/` and do not edit another model's directory.
+
+Large-scale detector optimization and manuscript drafting remain blocked.
+
 ## 2026-07-11 — Frozen source PDF committed
 
 - The exact project copy of arXiv:2512.24424v2 is now available at:
@@ -55,9 +89,4 @@ Read `reviews/REVIEW_PROTOCOL.md` before writing.
 
 ### Current task
 
-Use:
-
-- `reviews/stage1/REVIEWER_INSTRUCTIONS_FORMALIZATION.md`
-- issue #3: Stage 1 formalization and first calculations.
-
-Do not begin large numerical optimization until the blocking formalization tasks in issue #3 are resolved.
+Stage 1 formalization remains required. Stage 1A now validates the provisional computational spot-check before it is incorporated into the main replication programme.
