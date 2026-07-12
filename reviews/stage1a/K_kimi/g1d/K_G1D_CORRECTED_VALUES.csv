@@ -1,0 +1,11 @@
+quantity,g1c_broken,g1d_corrected,unit
+QCB_Q,0.1742729496,0.3485458992,dimensionless
+QCB_topt,0.215557,0.215557,dimensionless
+QCB_pupper,0.0871364748,0.1742729496,probability
+fidelity_F,0.1922781789,0.1922781789,dimensionless
+F_minus,0.0506332731,0.0506332731,probability
+F_plus,0.2192476789,0.2192476789,probability
+helstrom_p_nmax1400,0.1014702809,0.1014702809,probability
+p_le_Q2,VIOLATED,PASS,check
+FvdG_bounds,PASS,PASS,check
+Q_in_0_1,PASS,PASS,check
