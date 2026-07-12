@@ -94,37 +94,55 @@ def get_omega_max(a):
 
 # 4. Chunked and Stable Overlap Computation
 def compute_overlaps_chunked(a, omega_max, N_l=4000, N_k=2000, chunk_size=1000, grid_type='uniform'):
+    """
+    Computes overlap integrals chunk-by-chunk over k to prevent memory bloat
+    and construct only chunk_size x N_l matrices.
+
+    Alice's sector is evaluated after the variable change q = -k > 0, which maps
+    negative frequencies onto the positive grid q in [omega_cut, omega_max].
+    This corresponds to using C_k_A = conj(C_k) and M_kl_A = conj(M_kl).
+    """
     l_grid = np.linspace(omega_cut, omega_max0, N_l)
     k_grid = get_k_grid(omega_cut, omega_max, N_k, grid_type)
+
     w_l = np.ones(N_l)
     w_l[0] = 0.5
     w_l[-1] = 0.5
     w_l *= (l_grid[1] - l_grid[0])
+
     V_l = ulPhiB(l_grid) * np.exp(-1j * l_grid / a) * w_l
     V_l_conj = ulPhiB(l_grid) * np.exp(1j * l_grid / a) * w_l
+
     wIkPhiB_vals = np.zeros(N_k, dtype=complex)
     wIkPhiB_conj_vals = np.zeros(N_k, dtype=complex)
     wIkPhiA_vals = np.zeros(N_k, dtype=complex)
     wIkPhiA_conj_vals = np.zeros(N_k, dtype=complex)
+
     for start_idx in range(0, N_k, chunk_size):
         end_idx = min(start_idx + chunk_size, N_k)
         k_chunk = k_grid[start_idx:end_idx]
+
         M_kl_chunk = l_grid[None, :] ** (-0.5 + 1j * k_chunk[:, None] / a)
         M_kl_A_chunk = l_grid[None, :] ** (-0.5 - 1j * k_chunk[:, None] / a)
+
         integrals_B = M_kl_chunk @ V_l
         integrals_B_conj = M_kl_chunk @ V_l_conj
         integrals_A = M_kl_A_chunk @ V_l
         integrals_A_conj = M_kl_A_chunk @ V_l_conj
+
         log_C_k = (np.log(1j / (2.0 * np.pi * np.sqrt(k_chunk))) +
                    (np.pi * k_chunk / (2.0 * a)) +
                    (-1j * (k_chunk / a) * np.log(a)) +
                    loggamma(1.0 - 1j * k_chunk / a))
         C_k = np.exp(log_C_k)
         C_k_A = np.conj(C_k)
+
         wIkPhiB_vals[start_idx:end_idx] = NPhi * C_k * integrals_B
         wIkPhiB_conj_vals[start_idx:end_idx] = NPhi * C_k * np.exp(-np.pi * k_chunk / a) * integrals_B_conj
+
         wIkPhiA_vals[start_idx:end_idx] = NPhi * C_k_A * integrals_A
         wIkPhiA_conj_vals[start_idx:end_idx] = NPhi * C_k_A * np.exp(-np.pi * k_chunk / a) * integrals_A_conj
+
     return k_grid, wIkPhiB_vals, wIkPhiB_conj_vals, wIkPhiA_vals, wIkPhiA_conj_vals
 
 # 5. Covariance Matrix & Gaussian Fidelity Functions
@@ -157,6 +175,187 @@ def compute_fidelity(sigma1, sigma2):
     delta = (det1 - 1.0) * (det2 - 1.0)
     return 2.0 / (np.sqrt(Delta + delta) - np.sqrt(delta))
 
-# Remaining execution and convergence-analysis code is preserved in the archived local file.
-# SHA-256 of the complete submitted file:
-# 3e9feeeb1a4d20ab0624a807a210aa91067cc9148f47c992dd81b3db33142e43
+# 6. Run Configuration and Verification
+def verify_chunk_size_invariance():
+    print("--- Verifying chunk-size invariance ---")
+    k_grid1, wB1, _, _, _ = compute_overlaps_chunked(35.0, 800.0, N_l=1000, N_k=1000, chunk_size=100, grid_type='uniform')
+    k_grid2, wB2, _, _, _ = compute_overlaps_chunked(35.0, 800.0, N_l=1000, N_k=1000, chunk_size=500, grid_type='uniform')
+    k_grid3, wB3, _, _, _ = compute_overlaps_chunked(35.0, 800.0, N_l=1000, N_k=1000, chunk_size=1000, grid_type='uniform')
+
+    diff_12 = np.max(np.abs(wB1 - wB2))
+    diff_23 = np.max(np.abs(wB2 - wB3))
+    print(f"Max difference chunk size 100 vs 500: {diff_12:.2e}")
+    print(f"Max difference chunk size 500 vs 1000: {diff_23:.2e}")
+    assert diff_12 < 1e-13 and diff_23 < 1e-13, "ERROR: Chunk size invariance failed!"
+    print("Chunk size invariance verified successfully!")
+
+a_points = [20, 35, 50, 100, 150]
+grid_types = ['uniform', 'logarithmic', 'piecewise']
+Nk_values = [2000, 4000, 8000]
+
+print("="*80)
+print("G1b: NUMERICAL CONVERGENCE REPLICATION SWEEP")
+print("="*80)
+
+verify_chunk_size_invariance()
+
+results_list = []
+
+for a in a_points:
+    omega_max = get_omega_max(a)
+    print(f"\nEvaluating acceleration a = {a} (omega_max = {omega_max})")
+
+    if a in [35, 100]:
+        N_l_values = [2000, 4000, 8000]
+    else:
+        N_l_values = [4000]
+
+    for N_l in N_l_values:
+        for grid_type in grid_types:
+            for N_k in Nk_values:
+                chunk_size = 1000
+                t_start = time.perf_counter()
+                k_grid, wB, wB_conj, wA, wA_conj = compute_overlaps_chunked(
+                    a, omega_max, N_l=N_l, N_k=N_k, chunk_size=chunk_size, grid_type=grid_type
+                )
+
+                overlapB = trapz_custom(np.abs(wB)**2, k_grid)
+                overlapA = trapz_custom(np.abs(wA)**2, k_grid)
+
+                if overlapB + overlapA <= 0:
+                    print(f"Warning: Zero overlap for a={a}, grid={grid_type}, Nk={N_k}")
+                    continue
+
+                beta = overlapB / np.sqrt(overlapB + overlapA)
+                alpha = overlapA / np.sqrt(overlapB + overlapA)
+
+                betaPrime = trapz_custom(np.conj(wB) * wB_conj, k_grid) / np.sqrt(overlapB + overlapA)
+                alphaPrime = trapz_custom(np.conj(wA) * wA_conj, k_grid) / np.sqrt(overlapB + overlapA)
+
+                with np.errstate(over='ignore', divide='ignore'):
+                    thermal_factor = 1.0 / (np.exp(2.0 * np.pi * k_grid / a) - 1.0)
+                thermal_factor = np.nan_to_num(thermal_factor, nan=0.0, posinf=0.0, neginf=0.0)
+
+                nU_numerator = trapz_custom(np.abs(wB)**2 * thermal_factor, k_grid) + trapz_custom(np.abs(wA)**2 * thermal_factor, k_grid)
+                nU = nU_numerator / (overlapB + overlapA)
+
+                fids = {}
+                det_sep = {}
+                det_ent = {}
+                for s in [1.0, 2.0, 3.0]:
+                    sig_sep = get_sigma_separable(beta, betaPrime, alpha, alphaPrime, nU, s)
+                    sig_ent = get_sigma_entangled(beta, betaPrime, alpha, alphaPrime, nU, s)
+
+                    det_sep[s] = np.linalg.det(sig_sep)
+                    det_ent[s] = np.linalg.det(sig_ent)
+                    fids[s] = compute_fidelity(sig_sep, sig_ent)
+
+                runtime = time.perf_counter() - t_start
+
+                res = {
+                    'a': a,
+                    'N_l': N_l,
+                    'N_k': N_k,
+                    'grid_type': grid_type,
+                    'chunk_size': chunk_size,
+                    'overlapB': overlapB,
+                    'overlapA': overlapA,
+                    'beta': beta,
+                    'alpha': alpha,
+                    'betaPrime_real': betaPrime.real,
+                    'betaPrime_imag': betaPrime.imag,
+                    'alphaPrime_real': alphaPrime.real,
+                    'alphaPrime_imag': alphaPrime.imag,
+                    'nU': nU,
+                    'F_s1': fids[1.0],
+                    'F_s2': fids[2.0],
+                    'F_s3': fids[3.0],
+                    'det_sig_sep_s1': det_sep[1.0],
+                    'det_sig_ent_s1': det_ent[1.0],
+                    'det_sig_sep_s2': det_sep[2.0],
+                    'det_sig_ent_s2': det_ent[2.0],
+                    'det_sig_sep_s3': det_sep[3.0],
+                    'det_sig_ent_s3': det_ent[3.0],
+                    'runtime': runtime
+                }
+                results_list.append(res)
+                print(f"  N_l={N_l:4d} | N_k={N_k:4d} | {grid_type:11s} | nU={nU:.6f} | F_s1={fids[1.0]:.6f} | F_s3={fids[3.0]:.6f} | t={runtime:.3f}s")
+
+csv_path = 'G1b_convergence_results.csv'
+headers = list(results_list[0].keys())
+with open(csv_path, 'w', newline='') as f:
+    writer = csv.DictWriter(f, fieldnames=headers)
+    writer.writeheader()
+    for row in results_list:
+        writer.writerow(row)
+
+print(f"\nSaved sweep results to {csv_path}")
+
+print("\n" + "="*80)
+print("AUTOMATED CONVERGENCE AND CRITERIA CHECK")
+print("="*80)
+
+for a in a_points:
+    print(f"\n--- Acceleration a = {a} ---")
+
+    for grid_type in grid_types:
+        matches = [r for r in results_list if r['a'] == a and r['grid_type'] == grid_type and r['N_l'] == 4000]
+        if not matches:
+            continue
+
+        matches_sorted = sorted(matches, key=lambda x: x['N_k'])
+        if len(matches_sorted) < 2:
+            continue
+
+        c_second = matches_sorted[-2]
+        c_finest = matches_sorted[-1]
+
+        nU_second = c_second['nU']
+        nU_finest = c_finest['nU']
+        nU_rel_change = abs(nU_finest - nU_second) / nU_finest if nU_finest > 0 else abs(nU_finest - nU_second)
+
+        F1_diff = abs(c_finest['F_s1'] - c_second['F_s1'])
+        F2_diff = abs(c_finest['F_s2'] - c_second['F_s2'])
+        F3_diff = abs(c_finest['F_s3'] - c_second['F_s3'])
+
+        physicality_ok = True
+        for s in [1.0, 2.0, 3.0]:
+            dsep = c_finest[f'det_sig_sep_s{int(s)}']
+            dent = c_finest[f'det_sig_ent_s{int(s)}']
+            if dsep < 1.0 - 1e-11 or dent < 1.0 - 1e-11:
+                physicality_ok = False
+
+        nU_ok = nU_rel_change < 5e-3
+        fid_ok = F1_diff < 5e-4 and F2_diff < 5e-4 and F3_diff < 5e-4
+        converged = nU_ok and fid_ok and physicality_ok
+        status = "CONVERGED" if converged else "NOT CONVERGED"
+        print(f"Grid: {grid_type:11s} (N_k {c_second['N_k']} -> {c_finest['N_k']}) | {status}")
+        print(f"  rel d(nU):  {nU_rel_change:.2e} (Passed: {nU_ok})")
+        print(f"  abs d(F1):  {F1_diff:.2e} | d(F2): {F2_diff:.2e} | d(F3): {F3_diff:.2e} (Passed: {fid_ok})")
+        print(f"  Physical:   {physicality_ok} (det_sep={c_finest['det_sig_sep_s1']:.4f}, det_ent={c_finest['det_sig_ent_s1']:.4f})")
+
+print("\n--- N_l grid convergence at a = 35 and a = 100 (piecewise grid, N_k = 4000) ---")
+for a in [35, 100]:
+    matches = [r for r in results_list if r['a'] == a and r['grid_type'] == 'piecewise' and r['N_k'] == 4000]
+    if not matches:
+        continue
+    matches_sorted = sorted(matches, key=lambda x: x['N_l'])
+    if len(matches_sorted) < 2:
+        continue
+    c_second = matches_sorted[-2]
+    c_finest = matches_sorted[-1]
+
+    nU_second = c_second['nU']
+    nU_finest = c_finest['nU']
+    nU_rel_change = abs(nU_finest - nU_second) / nU_finest if nU_finest > 0 else abs(nU_finest - nU_second)
+
+    F1_diff = abs(c_finest['F_s1'] - c_second['F_s1'])
+    F2_diff = abs(c_finest['F_s2'] - c_second['F_s2'])
+    F3_diff = abs(c_finest['F_s3'] - c_second['F_s3'])
+
+    nU_ok = nU_rel_change < 5e-3
+    fid_ok = F1_diff < 5e-4 and F2_diff < 5e-4 and F3_diff < 5e-4
+
+    print(f"a = {a:3d} (N_l {c_second['N_l']} -> {c_finest['N_l']}):")
+    print(f"  rel d(nU):  {nU_rel_change:.2e} (Passed: {nU_ok})")
+    print(f"  abs d(F1):  {F1_diff:.2e} | d(F2): {F2_diff:.2e} | d(F3): {F3_diff:.2e} (Passed: {fid_ok})")
