@@ -1,0 +1,5 @@
+# Exact environment used for the Stage 1A Task C results
+# Python 3.11.15 (Linux x86_64)
+numpy==2.4.6
+scipy==1.17.1
+matplotlib==3.11.0
