@@ -58,7 +58,12 @@ def sector_integrals(a, nl=6000, nk=4000, kmax_fac=60.0, lspan=9.0,
     lmax = npar + lspan * np.sqrt(2.0)
     l = np.linspace(lam, lmax, nl)
     kmax = kmax_fac * max(a, 1.0)
-    k = np.linspace(lam, kmax, nk)
+    # geometric k-grid: the n_U integrand is peaked at k -> Lambda (weight
+    # ~ a/(2 pi k)) and the overlap integrands live at k ~ N; a uniform grid
+    # over [Lambda, kmax] under-resolves both at large a (Stage 1A sensitivity
+    # audit: dk = 0.5 produced ~5e-3 errors in F and D via n_U). np.trapezoid
+    # integrates on the non-uniform grid directly.
+    k = np.geomspace(lam, kmax, nk)
 
     gB = g_packet(l, 1.0 / a, +1, npar)
     gA = g_packet(-l, -1.0 / a, -1, npar)

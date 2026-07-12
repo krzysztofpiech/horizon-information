@@ -122,6 +122,23 @@ as \(\approx 2\times10^{-7}\); that figure was the error *relative to*
 `results/convergence.json` for every \(n_{\max}\le1400\) (the check is
 \(O(n_{\max}^2)\) matrix products and is not run above 1400).
 
+## 6a. Notebook audit and the k-quadrature correction [correction of an earlier statement]
+
+The authors' archived Mathematica notebook (input cells only) was audited and
+translated (`code/notebook_translation.py`). Two convention confirmations —
+Mathematica `Power` gives the principal branch for negative real bases
+(§1 confirmed from the authors' code), and α′ = β′ by symmetry — and one
+material correction: the provisional uniform k-grid over [Λ, 60·max(a,1)]
+under-resolved the ⟨n̂⟩_U integrand near k → Λ (weight ≈ a/2πk), producing
+systematic errors up to 6.7×10⁻³ in F at the sweet spot and 6.5×10⁻² at
+aL = 100 relative to the adaptive-quadrature reference. Corrected by a
+geometric k-grid with kmax = 25·max(a,1) (the authors' own staged ωmax is
+≈ (16–23)·a); post-fix agreement with the reference ≤ 8×10⁻⁶ over
+aL ∈ [2, 100]. Earlier claim corrected: the provisional statement that the
+fixed-grid quadrature was "convergence-checked" was true only of the l-grid;
+the k-grid convergence check was inadequate because it doubled the point
+count over an over-extended range instead of testing local resolution.
+
 ## 6. What remains uncertified [declared limitation]
 
 The quadrature of the Bogoliubov overlap integrals (Eqs. 24–28, 32–35) is

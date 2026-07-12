@@ -8,9 +8,10 @@
   "quadrature": {
     "nl": 6000,
     "nk": 4000,
-    "kmax_fac": 60.0,
+    "kmax_fac": 25.0,
     "lspan": 9.0,
-    "k_chunk": 400
+    "k_chunk": 400,
+    "note": "k-grid is geometric (np.geomspace) after the Stage 1A self-audit; kmax_fac=25 matches the authors' staged wmax ~ (16-23) a; validated against the notebook-translation adaptive quadrature to <= 8e-6 over aL in [2, 100]"
   },
   "fock": {
     "nmax_scan": [200, 400, 600, 800, 1000, 1200, 1400, 1800, 2200],

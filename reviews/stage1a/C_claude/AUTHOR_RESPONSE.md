@@ -59,31 +59,60 @@ seeds needed.
 
 ---
 
-## C3 — Zenodo comparison
+## C3 — Zenodo comparison (via the archived notebook)
 
-**Status: could not be executed from this environment; required data listed
-below.** Retrieval of DOI `10.5281/zenodo.20801173` was attempted on
-2026-07-12 via (i) the container's egress proxy (`zenodo.org:443` —
-CONNECT denied 403, same policy class as `arxiv.org`) and (ii) the hosted
-fetch tool (HTTP 403). This is an environment network-policy limitation, not
-a data-availability problem.
+**Status: executed against the authors' archived Mathematica notebook**
+(`01_source_paper/zenodo/…nb`, SHA-256 `498c12b9…a15f6`), which the project
+lead committed after direct retrieval of DOI `10.5281/zenodo.20801173` was
+blocked by this environment's network policy (CONNECT 403 to `zenodo.org`,
+verified 2026-07-12 via both the egress proxy and the hosted fetch tool).
+The notebook contains input cells only — no saved numerical outputs — so the
+comparison was performed by **faithful translation and execution**
+(`code/notebook_translation.py`): adaptive Gauss–Kronrod in k, 512-node
+Gauss–Legendre in l (512 vs 1024 agreement 1.4×10⁻¹⁵), using the notebook's
+own staged integration limits (ωmax0 = 20; ωmax = 40 → 2500 staged in a) and
+its exact formulas.
 
-What the comparison needs, once the data are available:
+**Notebook audit findings (formulas and conventions):**
 
-- numerical fidelity curves F(aL) for s = 1, 2, 3 (paper Fig. 4);
-- the Unruh-occupation curve (paper Fig. 5);
-- the error-bound curves for s = 3 (paper Fig. 6);
-- if present: the covariance-matrix entries or the overlap integrals
-  (α, α′, β, β′, ⟨n̂⟩_U) at tabulated aL values, which would allow a much
-  sharper diagnosis than curve-level comparison.
+1. `wIkUl` implements Eq. (30) with Mathematica `Power`, whose value for a
+   negative real base is the **principal branch** — confirming the pipeline's
+   left-sector convention *from the authors' own code* (independently of the
+   x-space check, §C6.2).
+2. The notebook asserts and uses **α′ = β′ "by symmetry"**; the pipeline's
+   independently computed J_A ≡ J_B agrees exactly.
+3. The covariance cells match paper Eqs. (13)–(14) and `core.covariance_pair`
+   sign by sign (sigmaEnt = sigma − 2 sinh 2s · M with the same M).
+4. The fidelity cell matches Eq. (15).
+5. Parameters match: L = 1, 𝒩 = 6, ωcut = 1/(2L); packet spectra match
+   Eq. (29) including the (𝒩+|l|L) prefactor and e^{∓il/a} position phases.
+6. The paper's Figs. 4–6 sample the sweet-spot region at ΔaL = 5
+   (aVals = {25, 30, 35, 40, 45, 50}); the golden-section refinement of this
+   package is finer than anything the notebook evaluates.
 
-**Proposed remedy:** commit the Zenodo files to
-`01_source_paper/archive/data/` with checksums, exactly as was done for the
-source PDF; `code/run_all.py` then needs only a small comparison stage (the
-hook is trivial to add since all our curves are already saved as JSON on the
-same aL grid). Until then, every reproduction statement in this package
-remains at the *preliminary reproduction against figures* level, per the
-mandated terminology.
+**Numerical comparison (translation = independent quadrature reference):**
+
+| aL | F(s=3), notebook method | F(s=3), production code *before* audit fix | after fix |
+|---|---|---|---|
+| 2.0 | 0.969563 | 0.969561 (Δ 2×10⁻⁶) | Δ 1.3×10⁻⁸ |
+| 10.0 | 0.401906 | 0.401896 (Δ 1×10⁻⁵) | Δ 5.8×10⁻⁷ |
+| 34.244 | 0.192348 | 0.199007 (**Δ 6.7×10⁻³**) | Δ 1.5×10⁻⁸ |
+| 100.0 | 0.236360 | 0.301223 (**Δ 6.5×10⁻²**) | Δ 7.6×10⁻⁶ |
+
+The pre-fix discrepancy is a genuine quadrature-design error of the
+provisional code (§C6.3): the uniform k-grid over [Λ, 60·max(a,1)]
+under-resolved the low-k region that dominates ⟨n̂⟩_U at large aL (Δ⟨n̂⟩_U up
+to 1.0 at aL = 100). The fix (geometric k-grid, kmax = 25·max(a,1), same
+point count) brings the production pipeline into ≤ 8×10⁻⁶ agreement with the
+notebook-method reference across aL ∈ [2, 100]. **All headline numbers were
+recomputed with the corrected grid; the provisional values carried a
+systematic error of order 5×10⁻³ in F and D at the sweet spot** (claim table,
+rows T2/T3/T5).
+
+Residual C3 gap: the translation validates method-to-method agreement, but
+executing the original notebook in Mathematica (any license) to pin reference
+numbers from the authors' own kernel remains desirable; recommended as a
+Stage 2 item or a project-lead action.
 
 ---
 
@@ -149,9 +178,18 @@ integrals into σ (declared; Stage 2 scope).
    stable under integration-range/taper/step variations
    (`results/xspace_check.json`). A wrong left-sector branch would change
    those values by factors e^{2πκ/a} ∈ [2.5, 1500] — excluded.
-3. **Quadrature sensitivity:** doubling each of nl, nk, kmax_fac, lspan
-   changes (α, β, ⟨n̂⟩_U, F, D) by the amounts tabulated in
-   `results/sensitivity.json` (see claim table).
+3. **Quadrature sensitivity — material correction found and applied.** The
+   doubling audit on the *provisional* grid exposed a real error: nk-doubling
+   shifted D by +4.2×10⁻³ and kmax-doubling by −1.15×10⁻², dominated by the
+   low-k region of the ⟨n̂⟩_U integrand (weight ~ a/2πk peaked at k → Λ),
+   which a uniform dk = 0.5 grid under-resolved at large aL. The independent
+   notebook-translation reference (§C3) confirmed the size and sign. The
+   production grid was changed to geometric spacing with kmax = 25·max(a,1)
+   (matching the authors' staged ωmax ≈ (16–23)·a), after which the doubling
+   audit and the notebook reference agree at the ≤ 8×10⁻⁶ level
+   (`results/sensitivity.json`, post-fix rerun). **This correction shifts the
+   provisional headline values by ~5×10⁻³ (F) at the sweet spot**; corrected
+   values in the claim table.
 4. **IR cutoff:** Λ ∈ {0.4 … 0.6} scan in `results/sensitivity.json`
    documents smooth, non-singular dependence of F and D near the working
    point (Λ is a *model* parameter of the source construction, so this is a
