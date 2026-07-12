@@ -34,13 +34,17 @@ def g_packet(l, x0, sign):
 
 
 # Eq. (30) with principal branch of (l/a)^{ik/a}; nonzero only for sgn k = sgn l.
+# The prefactor exp(pi k / 2a) * Gamma(1 - ik/a) overflows for |k|/a >> 1 although
+# the product is bounded (~ sqrt(2 pi k / a)); combine all exponents in log space.
 def w_u(k, l, a):
     """(w_Ik, u_l) for arrays k (column) and l (row) of equal sign."""
-    phase = np.exp((1j * k / a)[:, None] * np.log(np.asarray(l, dtype=complex) / a)[None, :])
-    pref = (1j / (4.0 * np.pi)) * np.exp(np.pi * k / (2.0 * a))[:, None] \
-        / np.sqrt(np.abs(k)[:, None] * np.abs(l)[None, :])
+    from scipy.special import loggamma
+    K = (k / a)[:, None]
+    logl = np.log(np.asarray(l, dtype=complex) / a)[None, :]   # principal branch
+    expo = np.pi * K / 2.0 + 1j * K * logl + loggamma(1.0 - 1j * K)
     sgn = (np.sign(k)[:, None] + np.sign(l)[None, :])  # 2 or 0
-    return pref * phase * sgn * cgamma(1.0 - 1j * k / a)[:, None]
+    return (1j / (4.0 * np.pi)) * sgn * np.exp(expo) \
+        / np.sqrt(np.abs(k)[:, None] * np.abs(l)[None, :])
 
 
 def sector_integrals(a, nl=6000, nk=4000, kmax_fac=60.0, lspan=9.0):
@@ -82,7 +86,7 @@ def sector_integrals(a, nl=6000, nk=4000, kmax_fac=60.0, lspan=9.0):
         B_k[sl] = NA * np.trapezoid(gA[None, :] * WU_L, l, axis=1)
         Bstar_k[sl] = NA * np.trapezoid(np.conj(gA)[None, :] * WU_L, l, axis=1) * exf[sl]
 
-    sh2 = 1.0 / (np.exp(2.0 * np.pi * np.abs(k) / a) - 1.0)             # sinh^2 r_{|k|/a}
+    sh2 = 1.0 / np.expm1(np.minimum(2.0 * np.pi * np.abs(k) / a, 700.0))  # sinh^2 r_{|k|/a}
 
     out = dict(
         I_B=np.trapezoid(np.abs(A_k) ** 2, k),
