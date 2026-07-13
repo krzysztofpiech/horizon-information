@@ -1,0 +1,62 @@
+name: Archive Zenodo notebook
+
+on:
+  push:
+    branches:
+      - stage-1a-spot-check-validation
+    paths:
+      - .github/workflows/archive-zenodo-notebook.yml
+
+permissions:
+  contents: write
+
+jobs:
+  archive:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: stage-1a-spot-check-validation
+          fetch-depth: 0
+
+      - name: Download exact Zenodo notebook
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p 01_source_paper/zenodo
+          url='https://zenodo.org/records/20801173/files/Detection_of_quantum_entanglement_across_the_event_horizon.nb?download=1'
+          out='01_source_paper/zenodo/Detection_of_quantum_entanglement_across_the_event_horizon.nb'
+          curl --location --fail --retry 4 --retry-delay 5 "$url" --output "$out"
+          test "$(stat -c%s "$out")" = '51669'
+          echo '498c12b995b3f9c89e5f4b5f92e539c09b3bc43148f3958009d4e3ff246a15f6  Detection_of_quantum_entanglement_across_the_event_horizon.nb' > 01_source_paper/zenodo/SHA256SUMS.txt
+          (cd 01_source_paper/zenodo && sha256sum --check SHA256SUMS.txt)
+
+      - name: Add source manifest
+        shell: bash
+        run: |
+          cat > 01_source_paper/zenodo/README.md <<'EOF'
+          # Frozen Zenodo computational supplement
+
+          - Record: `https://zenodo.org/records/20801173`
+          - File: `Detection_of_quantum_entanglement_across_the_event_horizon.nb`
+          - Format: Wolfram Mathematica notebook, created with Mathematica 13.0
+          - Size: 51,669 bytes
+          - SHA-256: `498c12b995b3f9c89e5f4b5f92e539c09b3bc43148f3958009d4e3ff246a15f6`
+          - Project status: unmodified frozen copy supplied by the project owner and verified against the Zenodo download.
+
+          The notebook contains the authors' numerical implementation of the overlap integrals, covariance matrices, fidelity calculation, Unruh occupation and plotting pipeline. It contains input cells but no saved output cells. Reviewers must not edit this file in place. Derived translations or audit notes belong in separate files.
+          EOF
+
+      - name: Commit archive
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add 01_source_paper/zenodo
+          if git diff --cached --quiet; then
+            echo 'No changes to commit.'
+            exit 0
+          fi
+          git commit -m 'Archive exact Zenodo Mathematica notebook'
+          git push origin HEAD:stage-1a-spot-check-validation
