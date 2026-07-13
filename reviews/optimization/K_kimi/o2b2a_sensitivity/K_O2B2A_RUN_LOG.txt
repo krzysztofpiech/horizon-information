@@ -1,0 +1,6 @@
+K_O2B2A_SENSITIVITY run log
+Generated: 2026-07-14 13:28:00
+Total points: 14
+L1: 7, L2: 7
+Verdict: BOTH CENTERS LOCALLY STATIONARY ON TESTED CROSS
+Runtime: ~87s
