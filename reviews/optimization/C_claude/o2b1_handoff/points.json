@@ -1,0 +1,31 @@
+{
+  "provenance": "coordinates copied verbatim (full precision) from reviews/optimization/C_claude/o2a2/C_O2A2_SHORTLIST.csv (rows 1-8, deterministic mapping below) plus the two controls mandated by reviews/optimization/tasks/C_O2B1_DIRECT_D_RANKING.md",
+  "mapping_rule": "shortlist row i -> Lk for L_closure rows in order (L1..L4 = rows 1-4, L5 = row 8), M1/M2 = rows 5-6, C24 = row 7; controls SRC and S1A are not shortlist rows",
+  "model": {"N": 6.0, "Lambda": 0.5, "s": 3.0, "cB": 1.0},
+  "points": {
+    "L1":  {"aL": 4.7890625, "mag": 1.8140625, "phase": 2.638219114160645,
+            "source": "O2A2 shortlist row 1 (grid1, best located family-L candidate)"},
+    "L2":  {"aL": 4.6640625, "mag": 1.8640625, "phase": 2.711281997314977,
+            "source": "O2A2 shortlist row 2 (grid3, valley diversity)"},
+    "L3":  {"aL": 4.546875, "mag": 1.9265625, "phase": 2.8892442962409692,
+            "source": "O2A2 shortlist row 3 (grid5, valley diversity)"},
+    "L4":  {"aL": 5.1640625, "mag": 1.6734375, "phase": 2.372726432080322,
+            "source": "O2A2 shortlist row 4 (grid6, valley diversity)"},
+    "L5":  {"aL": 4.171875, "mag": 2.0765625, "phase": 2.9526621793952987,
+            "source": "O2A2 shortlist row 8 (grid10, along-valley diversity point)"},
+    "M1":  {"aL": 13.5625, "mag": 1.175, "phase": 0.28125,
+            "source": "O2A2 shortlist row 5 (family-M floor, O2a provenance)"},
+    "M2":  {"aL": 12.46875, "mag": 1.184375, "phase": 0.346875,
+            "source": "O2A2 shortlist row 6 (family-M floor, O2a provenance)"},
+    "C24": {"aL": 23.53125, "mag": 1.11, "phase": 0.06875,
+            "source": "O2A2 shortlist row 7 (aL=24 continuity anchor)"},
+    "SRC": {"aL": 38.7005, "mag": 1.0, "phase": 0.0,
+            "source": "canonical source detector control (STAGE1A_DECISION.md)"},
+    "S1A": {"aL": 28.25, "mag": 1.0875, "phase": 0.06545,
+            "source": "former Stage 1A reweighted point, control"}
+  },
+  "quadrature_production": {"nl": 6000, "nk": 4000, "kmax_fac": 25.0, "lspan": 9.0},
+  "cutoffs_stage1": [600, 1000],
+  "cutoff_stage2_top4_only": 1400,
+  "smoke": {"point": "SRC", "nmax": 100}
+}
