@@ -303,6 +303,18 @@ def main():
         f["F_phase0"] = F0
         f["qcb_half_phase0"] = Q0 / 2
 
+    # ---- 6b. mirror (negative-phase) scan of every finalist: phase
+    #          reflection is NOT an exact symmetry, so the [0, pi] domain
+    #          covers only half of the cA plane; quantify what the mirror
+    #          half would give at the located basins
+    for f in finalists:
+        Fm, nu_e, nu_s, (sig, sig_s) = evaluate(f["aL"], f["mag"], -f["phase"])
+        Qm = qcb(sig, sig_s)
+        record("mirror_negphase", f["aL"], f["mag"], -f["phase"], Fm,
+               nu_e, nu_s, "screen", Qm)
+        f["F_mirror"] = Fm
+        f["mirror_better"] = bool(Fm < f["F_screen"])
+
     # ---- 7. negative-phase symmetry diagnostic (justification of the
     #         phase in [0, pi] domain; reflection is NOT an exact symmetry
     #         because J_A, J_B are complex)
