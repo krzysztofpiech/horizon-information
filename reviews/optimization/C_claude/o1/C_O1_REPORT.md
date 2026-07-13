@@ -151,9 +151,16 @@ cross-overlaps J_A, J_B are complex): over the diagnostic grid the
 asymmetry reaches |F(−φ) − F(+φ)| = 0.357, and the finalist mirror scan
 (`mirror_negphase` rows; `F_mirror` column) confirms material asymmetry at
 the leading basins. Consequence: **the task domain phase ∈ [0, π] covers
-only half of the cA-plane.** In the mirror scan of the 20 finalists,
-[MIRROR_SUMMARY]. O2 should either include the reflected half-plane in its
-finalist re-screen or restrict claims to the stated half-domain.
+only half of the cA-plane.** In the mirror scan of the 20 finalists, the
+positive-phase variant strictly beats its reflection at **all 20** candidates
+(F(−φ) − F(+φ) ranges from +0.0017 to +0.34), so within the located basins
+the screened half-plane contains the better member of each mirror pair. One
+nuance from the coarse diagnostic: in the *old* candidate region a single
+sampled negative-phase point (aL = 28, mag = 1.1, φ = −0.131) improved on its
+positive counterpart by 1.7×10⁻⁴ — negligible relative to family-L gains but
+proof that the reflection ordering is not universal. O2 should spot-check
+mirrored phases of its selected finalists (cheap covariance evaluations)
+rather than assume the ordering.
 
 ## 9. Screening vs production quadrature
 
