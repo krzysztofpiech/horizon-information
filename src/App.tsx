@@ -11,8 +11,10 @@ import {
   Info,
   BookOpen,
   Image,
-  Download
+  Download,
+  FileArchive
 } from "lucide-react";
+import T3RobustnessView from "./components/T3RobustnessView";
 import { 
   ResponsiveContainer, 
   LineChart, 
@@ -285,7 +287,7 @@ const ROADMAP_STAGES: RoadmapStage[] = [
 // ==========================================
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<"simulator" | "registers" | "auditor" | "roadmap" | "figures">("simulator");
+  const [activeTab, setActiveTab] = useState<"simulator" | "registers" | "auditor" | "roadmap" | "figures" | "t3">("t3");
   
   // Simulator Parameters State
   const [params, setParams] = useState<SimulationParams>({
@@ -583,6 +585,18 @@ ${reviewForm.optionalExtensions}
           >
             <Image className="h-3.5 w-3.5" />
             Replication Figures
+          </button>
+          <button 
+            id="tab-t3"
+            onClick={() => setActiveTab("t3")}
+            className={`flex items-center gap-2 text-xs px-3 py-1.5 rounded-md font-medium transition-all cursor-pointer whitespace-nowrap ${
+              activeTab === "t3" 
+                ? "bg-cyan-950 text-cyan-300 border border-cyan-800/50 shadow-sm" 
+                : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/40"
+            }`}
+          >
+            <FileArchive className="h-3.5 w-3.5" />
+            T3 Robustness (G_T3.zip)
           </button>
         </div>
       </header>
@@ -1453,6 +1467,19 @@ ${reviewForm.optionalExtensions}
                 </div>
 
               </div>
+            </motion.div>
+          )}
+
+          {/* 6. TASK T3 ROBUSTNESS DELIVERABLE & ARCHIVE DOWNLOAD */}
+          {activeTab === "t3" && (
+            <motion.div
+              key="t3"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+            >
+              <T3RobustnessView />
             </motion.div>
           )}
 

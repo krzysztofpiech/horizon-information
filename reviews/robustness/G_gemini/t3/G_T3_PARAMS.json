@@ -1,0 +1,71 @@
+{
+  "task": "T3",
+  "reviewer_id": "G",
+  "model": "Gemini",
+  "date": "2026-12-17",
+  "units": "c = L = 1",
+  "baseline": {
+    "N": 6.0,
+    "Lambda": 0.5,
+    "s": 3.0,
+    "reference_controls": {
+      "SRC": {
+        "aL": 38.7005,
+        "mag": 1.0,
+        "phase": 0.0,
+        "expected_pH": 0.101005464595
+      },
+      "L1": {
+        "aL": 4.7890625,
+        "mag": 1.8140625,
+        "phase": 2.638219114160645,
+        "expected_pH": 0.078125004882
+      }
+    }
+  },
+  "configurations": [
+    {"id": "BASE_N6_L050_s3", "N": 6.0, "Lambda": 0.5,  "s": 3.0, "varied": "baseline"},
+    {"id": "VAR_N4_L050_s3",  "N": 4.0, "Lambda": 0.5,  "s": 3.0, "varied": "N"},
+    {"id": "VAR_N8_L050_s3",  "N": 8.0, "Lambda": 0.5,  "s": 3.0, "varied": "N"},
+    {"id": "VAR_N6_L025_s3",  "N": 6.0, "Lambda": 0.25, "s": 3.0, "varied": "Lambda"},
+    {"id": "VAR_N6_L100_s3",  "N": 6.0, "Lambda": 1.0,  "s": 3.0, "varied": "Lambda"},
+    {"id": "VAR_N6_L050_s2",  "N": 6.0, "Lambda": 0.5,  "s": 2.0, "varied": "s"},
+    {"id": "VAR_N6_L050_s4",  "N": 6.0, "Lambda": 0.5,  "s": 4.0, "varied": "s"}
+  ],
+  "domain": {
+    "aL_min": 2.0,
+    "aL_max": 60.0,
+    "mag_min": 0.5,
+    "mag_max": 2.6,
+    "phase_periodic": "[-pi, pi) wrapped modulo 2*pi, never clipped",
+    "source_search_aL_range": [1.0, 300.0]
+  },
+  "quadrature": {
+    "screen":     {"nl": 3000,  "nk": 2000,  "kmax_fac": 25.0,  "lspan": 9.0,  "k_chunk": 400},
+    "production": {"nl": 6000,  "nk": 5000,  "kmax_fac": 50.0,  "lspan": 9.0,  "k_chunk": 400},
+    "refined":    {"nl": 12000, "nk": 10000, "kmax_fac": 100.0, "lspan": 14.0, "k_chunk": 400}
+  },
+  "screen_grid": {
+    "aL_segments": [
+      {"start": 2.0,  "stop": 12.0, "step": 0.25},
+      {"start": 12.5, "stop": 25.0, "step": 0.5},
+      {"start": 26.0, "stop": 60.0, "step": 1.0}
+    ],
+    "mag_points": 85,
+    "phase_points": 128,
+    "qcb_t_grid": 1001,
+    "top_basins_to_refine": 6
+  },
+  "interiority_margins": {
+    "aL_exact_tol": 0.02,
+    "aL_near_tol": 0.25,
+    "mag_exact_tol": 0.005,
+    "mag_near_tol": 0.05
+  },
+  "verifier_tolerances": {
+    "pH": 1e-6,
+    "basin_aL": 0.5,
+    "basin_mag": 0.05,
+    "basin_phase": 0.1
+  }
+}
