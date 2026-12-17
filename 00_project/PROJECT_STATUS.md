@@ -34,6 +34,8 @@ asks two questions:
 - how much lower can the error go with a better detector mode, in a clearly
   defined detector class?
 
+**Open tasks and the two-model verification rule:** `reviews/TASK_BOARD.md`.
+
 ## 3. Stage map
 
 | Stage | Status | Key file |

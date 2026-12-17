@@ -2,6 +2,24 @@
 
 This file records changes that affect reviewer instructions, file locations or scientific scope. Reviewers must read the newest entry before starting a new task.
 
+## 2026-12-17 — Two-model verification rule and task board
+
+`reviews/TASK_BOARD.md` is the single list of open tasks. It also sets the
+binding **two-model verification rule**: every computational or
+mathematical result needs a producer and a blind verifier from a different
+provider. A compiling Lean 4 proof counts as a verifier for a mathematical
+statement.
+
+Ready tasks:
+
+| task | producer | verifier |
+|---|---|---|
+| A — Stage 1 critical audit | Astra | — |
+| T1 — O2b2a fix | Kimi | — |
+| T2 — homodyne/heterodyne | Kimi | GLM |
+| T3 — robustness | Gemini | Kimi |
+| T4 — mathematical foundations and Lean 4 | Meta AI | GLM |
+
 ## 2026-12-17 — O2b3 accepted: the L1 result is independently replicated
 
 The independent replication by reviewer X (OpenAI Codex) agrees with O2b2
