@@ -112,3 +112,7 @@ Expected run time: about 15 minutes on 4 CPU cores.
 - Kimi has pushed directly to `ai/K-…` branches.
 - Do not trust any number without recomputing it. One defect of exactly this
   kind (copied diagnostic columns) was found in O2b2a.
+
+## 8. X branch addendum — 2026-12-17
+
+O2b3 is complete on this branch, pending project lead review. This supersedes the “next” label above for this branch only. See [X report](../reviews/optimization/X_codex/o2b3/X_O2B3_REPORT.md). All seven comparisons passed. A separate computational worker received no §5 values. The coordinator saw §5 at intake. The projected error reduction at 2200 levels was 0.0228804482. Quadrature remains convergence-tested only. No detector search or change to O2b2 results. Next suggested review is O2b2a diagnostic columns.
