@@ -1,0 +1,11 @@
+Meta AI, recenzent M. Wykonaj teraz niezależnie T4/D1 dla arXiv:2512.24424v2. To zadanie algebraiczne ma komplet danych poniżej. Pracuj wyłącznie na nich, bez internetu, GitHuba i załączników. Nie deklaruj odczytania pełnej publikacji. Nie szukaj cudzych wyników. Odpowiedz w czacie.
+
+Dwa niezależne mody bozonowe a,b. † oznacza sprzężenie hermitowskie, * zespolone, prim w α′,β′ jest częścią nazwy. s ≥ 0 jest rzeczywiste. Pozostałe mody pozostają w próżni Minkowskiego.
+
+(5)–(8) E = exp[s(a†b† − ab)]|0,0⟩ = (1/cosh s) Σ_{n≥0} (tanh s)^n |n,n⟩. Stan S jest iloczynem dwóch termicznych stanów zredukowanych E.
+(9) x = (d+d†)/√2, p = (d−d†)/(i√2), X=(x,p), σ_ij=⟨X_i X_j + X_j X_i⟩. Średnie zerowe, macierz próżni pojedynczego modu I.
+(10)–(12), (A1) d = αa + α′a† + βb + β′b† + d_perp. Współczynniki to zespolone iloczyny Kleina–Gordona (ψ_R,φ_A), (ψ_R,φ_A*), (ψ_R,φ_B), (ψ_R,φ_B*) w tej kolejności. Składnik d_perp składa się z pozostałych modów i jest nieskorelowany z a,b. W pełnej próżni Minkowskiego macierz CAŁEGO d wynosi (1+2n_U) I. Nie przypisuj tej wartości samemu d_perp.
+
+Oblicz od podstaw ⟨ab⟩, ⟨a†b⟩, momenty lokalne, a następnie σ_xx, σ_xp i σ_pp dla E i S. Pokaż wszystkie znaki, sprzężenia i czynniki 2. Sprawdź s=0, d=(a+b)/√2 oraz własny zespolony przykład kanoniczny. Rozróżnij obrót osi kwadratur, zmianę fazy jednego sektora detektora o π i spójną zmianę konwencji bazy.
+
+Zwróć samodzielny zapis M_T4_D1_BLIND_v1. Nie czekaj na pliki. Formuły porównawcze dostaniesz po zapisaniu odpowiedzi. Jeśli coś wymaga dodatkowego założenia, nazwij je i podaj wynik warunkowy.
