@@ -1,0 +1,48 @@
+{
+  "task": "C_O2A_LOCAL_COVARIANCE_REFINEMENT",
+  "model": {"N": 6.0, "Lambda": 0.5, "s": 3.0,
+            "family": "psi_R ~ cA psi_A + psi_B, cA = mag exp(i phase)",
+            "units": "c = L = 1"},
+  "windows": {
+    "Lplus":  {"aL": [4.5, 9.5, 0.25], "mag": [1.15, 2.20, 0.025],
+               "phase": [1.0, 3.141592653589793, 44]},
+    "Lminus": {"aL": [4.5, 9.5, 0.25], "mag": [1.15, 2.20, 0.025],
+               "phase": [-3.141592653589793, -1.0, 44]},
+    "M":      {"aL": [9.0, 20.0, 0.5], "mag": [1.00, 1.40, 0.025],
+               "phase": [-0.8, 0.8, 33]}
+  },
+  "window_grid_convention": "aL/mag: [lo, hi, step] inclusive; phase: [lo, hi, n] linspace inclusive (step <= 0.05)",
+  "dedupe_radius": {"aL": 1.0, "mag": 0.05, "phase": 0.15},
+  "basins_per_window": 5,
+  "refine": {"rounds": 4, "shrink": 0.5,
+             "note": "3x3x3 shrinking-grid joint descent, clipped to the window box only (mag may exceed 1.60 up to 2.20 in L windows)"},
+  "mandatory_seeds": {
+    "o1_b1_profile": [5.875, 1.50625, 2.2571, "Lplus"],
+    "o1_b2":         [6.0, 1.4625, 2.0126, "Lplus"],
+    "o1_b11":        [5.75, 1.59375, 2.6344, "Lplus"],
+    "o1_b4_lowmag":  [6.875, 1.31875, 1.7508, "Lplus"],
+    "o1_b3":         [14.125, 1.175, 0.2291, "M"],
+    "o1_b9":         [12.875, 1.1625, 0.4091, "M"],
+    "o1_b12":        [11.875, 1.20625, 0.3109, "M"]
+  },
+  "continuity_point": {"seed": [24.0, 1.11, 0.05],
+                       "box": {"aL": 1.0, "mag": 0.05, "phase": 0.15},
+                       "note": "locally refined in its own small box; shortlist anchor"},
+  "comparison_checkpoints": {
+    "kimi_c2b": [24.0, 1.11, 0.05],
+    "claude_s1a": [28.25, 1.0875, 0.06545],
+    "source": [38.7005, 1.0, 0.0]
+  },
+  "quadrature_screen": {"nl": 3000, "nk": 2000, "kmax_fac": 25.0, "lspan": 9.0,
+                        "grid_type": "geometric in k"},
+  "quadrature_production": {"nl": 6000, "nk": 4000, "kmax_fac": 25.0, "lspan": 9.0},
+  "profiles": {"halfwidth_steps": 6,
+               "steps": {"aL": 0.125, "mag": 0.0125, "phase": 0.025}},
+  "shortlist": {
+    "size": 8,
+    "composition": ">=3 Lplus, >=1 Lminus (unless not competitive within dF<=0.005 of best Lplus), >=2 M, 1 continuity aL=24, 1 diversity point",
+    "diversity_rule": "among refined candidates within dF <= 0.003 of their window best, pick the one maximizing the minimum normalized parameter distance (scales: aL 1.0, mag 0.05, phase 0.15) to the already-selected shortlist",
+    "lminus_competitiveness_dF": 0.005
+  },
+  "seeds": "none; fully deterministic"
+}

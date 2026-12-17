@@ -1,0 +1,52 @@
+{
+  "task": "C_O2A2_BOUNDARY_AND_SEAM_CLOSURE",
+  "model": {"N": 6.0, "Lambda": 0.5, "s": 3.0,
+            "family": "psi_R ~ cA psi_A + psi_B, cA = mag exp(i phase)",
+            "units": "c = L = 1"},
+  "phase_convention": "canonical [-pi, pi); wrap(phi) = ((phi+pi) mod 2pi) - pi; circular distance everywhere; the scan arc is parameterized by unwrapped theta so the seam is interior to the array",
+  "closure_domain": {
+    "aL": [3.0, 6.0, 0.125],
+    "mag": [1.50, 2.60, 0.025],
+    "phase_arc_unwrapped": [2.10, 4.183185307179586, 54],
+    "arc_note": "theta in [2.10, 2pi-2.10], 54 points, step 0.0386 <= 0.04; wrap(theta) covers [2.10, pi) union [-pi, -2.10]"
+  },
+  "refinement": {
+    "rounds": 4, "shrink": 0.5,
+    "initial_steps": {"aL": 0.125, "mag": 0.025, "phase": 0.03858},
+    "clipping": "aL and mag clipped to the closure domain; phase wraps periodically and is never clipped"
+  },
+  "grid_seeds_kept": 10,
+  "dedupe_radius": {"aL": 0.5, "mag": 0.05, "dphi_circular": 0.15},
+  "mandatory_seeds": {
+    "o2a_leader": [4.75, 1.8265625, 2.6404351],
+    "o2a_near_boundary": [4.515625, 1.9234375, 2.7649463],
+    "o2a_seam_profile_wrapped": [4.5, 1.978125, 3.0665927],
+    "o2a_second_valley": [4.984375, 1.7484375, 2.5844050]
+  },
+  "joint_boundary_test": {
+    "aL_slab": 3.25,
+    "mag_slab": 2.50,
+    "rule": "compare the best retained candidate with the minimum F over all evaluated points in each slab and report the F trend toward each outer boundary"
+  },
+  "quadrature_screen": {"nl": 3000, "nk": 2000, "kmax_fac": 25.0, "lspan": 9.0,
+                        "grid_type": "geometric in k"},
+  "quadrature_production": {"nl": 6000, "nk": 4000, "kmax_fac": 25.0, "lspan": 9.0},
+  "profiles": {"halfwidth_steps": 6,
+               "steps": {"aL": 0.0625, "mag": 0.0125, "phase": 0.025},
+               "note": "phase profiles wrap"},
+  "shortlist": {
+    "size": 8,
+    "composition": "4 circularly distinct family-L (best + valley diversity), 2 family-M copied with provenance from O2a, 1 continuity aL=24 copied from O2a, 1 diversity point",
+    "diversity_rule": "among retained L candidates within dF <= 0.003 of the best, maximize the minimum normalized distance (aL/0.5, mag/0.05, dphi/0.15) to already-selected shortlist members; if none qualifies, take the next-best circularly distinct candidate",
+    "o2a_provenance": {
+      "M1": [13.5625, 1.175, 0.28125, 0.146124],
+      "M2": [12.46875, 1.184375, 0.346875, 0.146266],
+      "continuity_24": [23.53125, 1.11, 0.06875, 0.153085]
+    }
+  },
+  "controls_reported_not_shortlisted": {
+    "source": [38.7005, 1.0, 0.0],
+    "claude_s1a": [28.25, 1.0875, 0.06545]
+  },
+  "seeds": "none; fully deterministic"
+}

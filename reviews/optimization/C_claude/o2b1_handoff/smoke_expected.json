@@ -1,0 +1,9 @@
+{
+ "point": "SRC",
+ "nmax": 100,
+ "F": 0.19123996601158952,
+ "qcb_half": 0.17355034045988063,
+ "D_N": 0.6505722423934468,
+ "trace_ent": 0.9999969050949524,
+ "note": "pinned by generation run (authoring container, numpy 2.4.6/scipy 1.17.1); tolerances enforced by o2b1_runner.py --smoke"
+}

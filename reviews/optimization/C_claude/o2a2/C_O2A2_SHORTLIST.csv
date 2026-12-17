@@ -1,0 +1,9 @@
+aL,mag,phase,F_screen,window,label,qcb_half,provenance,selection_rule,F_prod,dF_quad,boundary_aL,boundary_mag,profile_interior_aL,profile_interior_mag,profile_interior_phase
+4.7890625,1.8140625,2.638219114160645,0.14171245773768928,L_closure,grid1,0.13715261323533567,o2a2_refined,best located family-L candidate (closure domain),0.14171257109186292,1.1335417363089739e-07,interior,interior,True,True,True
+4.6640625,1.8640625,2.711281997314977,0.1417738759741056,L_closure,grid3,0.13720524508693988,o2a2_refined,family-L valley diversity (circular normalized distance > 1),0.14177398876487052,1.1279076492232143e-07,interior,interior,True,True,True
+4.546875,1.9265625,2.8892442962409692,0.14217141395718016,L_closure,grid5,0.13752439707638733,o2a2_refined,family-L valley diversity (circular normalized distance > 1),0.14217152668741262,1.127302324543944e-07,interior,interior,True,True,True
+5.1640625,1.6734375,2.372726432080322,0.14229503530329113,L_closure,grid6,0.13756407947666005,o2a2_refined,family-L valley diversity (circular normalized distance > 1),0.14229514881246266,1.135091715342984e-07,interior,interior,True,True,True
+13.5625,1.175,0.28125,0.146124,M,M1,,copied from O2a shortlist,O2a provenance (unchanged),,,,,,,
+12.46875,1.184375,0.346875,0.146266,M,M2,,copied from O2a shortlist,O2a provenance (unchanged),,,,,,,
+23.53125,1.11,0.06875,0.153085,continuity,continuity_24,,copied from O2a shortlist,O2a provenance (unchanged),,,,,,,
+4.171875,2.0765625,2.9526621793952987,0.14347431826921844,L_closure,grid10,0.13850901598212773,o2a2_refined,diversity rule (max min circular normalized distance among near-floor),0.14347442932327673,1.1105405828271131e-07,interior,interior,True,True,True

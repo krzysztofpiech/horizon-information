@@ -1,168 +1,243 @@
-# Stage 0 Internal Review — Reviewer 1
+# Stage 0 Internal Review — Reviewer 1 Report
 
-**Review of:** draft PR #2, branch `stage-0-review-memorandum`, head commit `3b73701`
-**Date:** 2026-07-11
+**Project:** Horizon Information  
+**Source paper:** P. Michalski & A. Dragan, *Phys. Rev. A* 114, 012420 (2026), arXiv:2512.24424v2  
+**Date of review:** 2026-07-12  
+**Reviewer role:** independent Stage 0 assessor  
+**Confidentiality:** private repository; not for circulation outside the agreed review group.
+
+---
 
 ## Reviewer expertise
 
-- Primary field: AI reviewer (Claude, Anthropic). Working knowledge of relativistic quantum information (Rindler/Unruh physics, localized detection, Unruh–DeWitt detectors) and continuous-variable quantum information (Gaussian states, state discrimination, trace-norm estimates), literature to January 2026.
-- Relevant methods: Gaussian covariance formalism, Helstrom/Chernoff discrimination theory, Fock-truncation numerics, variational mode optimization.
-- Conflicts of interest: none.
-- **Disclosure of access limitation (superseded):** the initial review was written without access to the full text of arXiv:2512.24424 (network policy blocked arXiv), relying on the abstract, the repository's equation map, and the surrounding literature. The full text (v2, dated 2026-07-08) was subsequently provided and the review was verified against it — see the **Addendum** at the end of this report. The recommendation is unchanged; one technical remark is corrected there.
+- **Primary field:** quantum optics, continuous-variable quantum information, quantum detection theory
+- **Relevant methods:** Gaussian-state discrimination, trace-distance bounds, Helstrom error, quantum receiver optimization
+- **Conflicts of interest:** none
+
+---
 
 ## Materials reviewed
 
 - [x] `README.md`
+- [x] `reviews/stage_0_memorandum.md`
+- [x] `reviews/REVIEWER_1_INSTRUCTIONS.md`
+- [x] `01_source_paper/paper_map.md`
+- [x] `00_project/preliminary_literature_matrix.md`
 - [x] `00_project/research_question.md`
-- [x] `00_project/roadmap.md`
 - [x] `00_project/assumptions_register.md`
 - [x] `00_project/claims_register.md`
-- [x] `00_project/preliminary_literature_matrix.md`
-- [x] `00_project/glossary.md`
-- [x] `01_source_paper/paper_map.md`, `01_source_paper/references.bib`
-- [x] `reviews/stage_0_memorandum.md`
-- [x] Source paper arXiv:2512.24424v2 — full text (initially abstract only; full text verified afterwards, see Addendum)
+- [x] Source paper: arXiv:2512.24424v2 (read in full)
 
 ---
 
-## Review questions
+## Review questions — detailed answers
 
-### 1. Physical validity
+### 1. Physical validity of the exterior detector class
 
-**Established fact.** The premise of the source paper is sound physics, not an artifact. A positive-frequency solution of the field equation cannot vanish on an open spatial region without vanishing identically (Paley–Wiener/Hegerfeldt-type localization obstructions). A Minkowski wave packet "concentrated behind the horizon" therefore necessarily has a nonzero exterior tail. The *magnitude* and *cutoff-sensitivity* of that tail in a 1+1 massless model is a separate question (see §5), but its existence is guaranteed.
+**Is the proposed restriction to exterior observables physically and algebraically coherent?**
 
-**Exterior restriction is algebraically coherent.** A detector mode built as a normalized packet of positive-Rindler-frequency region-I modes defines an annihilation operator in the right-wedge algebra. Quadratures and number operators of such a mode are exterior observables. No hidden region-II access enters *at the algebraic level*, provided (i) the mode functions used are genuinely supported in region I, and (ii) the infrared cutoff is imposed in Rindler frequency in a way that does not silently break wedge support. Condition (ii) should be an explicit Stage 1 audit item; it is currently implicit in `paper_map.md` audit priority 2.
+Yes, with an important distinction that must be sharpened before any computation begins.
 
-**Hidden nonlocality: no fatal problem, one real caveat.** The genuine issue is not spatial nonlocality but *operational idealization*: a single-shot projective (or Gaussian) measurement of a global wedge mode is not implementable by a finite-time, finite-energy local process, and QFT measurement theory shows that some idealized measurements are causally inadmissible (Sorkin's "impossible measurements"; the Fewster–Verch measurement framework). Because the protocol compares two fixed preparations under the *same* measurement and claims no signalling, this is an interpretation constraint, not an inconsistency. The memorandum's Risk 1 mitigation (two nested detector classes: ideal algebraic class vs finite operational class) is the correct response and should be **mandatory, not optional** (see Required changes).
+The detector mode defined by a single positive-frequency region-I Rindler wave packet is mathematically well-defined as an element of the exterior observable algebra. However, it is **not** a local measurement in the operational sense. A Rindler wave packet has noncompact support on the spacelike hyperboloid of region I and extends over all space at fixed Rindler time. It therefore represents an idealized *global* exterior mode, not a finite-time, finite-size detector.
 
-**Correlation vs transmission.** Correctly and repeatedly stated (memorandum §1, glossary "Tail", `paper_map.md` "Statements requiring restraint"). One sharpening is recommended: state explicitly that the two wedge restrictions \(\rho_{\mathrm{ent}}|_I \neq \rho_{\mathrm{sep}}|_I\) differ *already at preparation*; nothing propagates outward, and no interior agent modulates exterior statistics. A signalling question would arise only if an interior operation were claimed to change exterior statistics — the protocol contains no such step. Assumption A-008 can be discharged by this one-paragraph argument.
+**This is the central physical tension of the proposal.** The memorandum acknowledges it as Risk 1, but the research programme does not yet resolve it into a computable hierarchy. I strongly recommend defining **two nested detector classes** explicitly and computing their optima separately:
 
-**Indispensable constraints on the detector class** (question A4 of the instructions):
-1. unit Klein–Gordon norm (defines a bona fide mode);
-2. positive Rindler frequency (defines an annihilation operator; excludes region II);
-3. region-I support at the level of the symplectic/one-particle structure;
-4. an energy-type coercivity constraint — and here the *choice of energy matters*: modes arbitrarily close to the horizon can have finite Rindler (boost) energy but divergent Minkowski energy. A physically motivated class should bound Minkowski energy or an equivalent proxy (distance of support from the horizon, bandwidth), otherwise the optimization can chase horizon-hugging sequences (see §2);
-5. finite bandwidth / interaction time — indispensable only for the *operational* class, not the ideal class.
+1. **Class C_ideal:** single-particle excitations of the region-I algebra, with constraints only on Klein–Gordon norm, positive Rindler frequency, and finite mean energy/bandwidth. This is the mathematical optimization target.
+2. **Class C_local:** modes implementable by a Unruh–DeWitt or Lee–Fuentes-type detector with compact switching function, finite interaction time, and finite spatial profile. This is the operational target.
 
-Constraints 1–3 define the ideal class; constraint 4 is needed to make the optimization well-posed; constraint 5 defines the nested operational class.
+The scientific value of the project depends on whether the optima in C_ideal and C_local differ materially. If they coincide (or are close), the result is stronger. If they differ drastically, the ideal-mode optimization may be physically misleading.
+
+**Hidden nonlocality assessment:**
+Optimizing over region-I modes does *not* grant access to region-II observables or violate causality in the algebraic sense. The danger is more subtle: an optimal ψ_R could require arbitrarily large spatial extent or arbitrarily long measurement time, making the ideal-mode optimum operationally unattainable. This is a **remediable weakness**, not a fatal flaw, provided the two-class hierarchy is adopted.
+
+**Indispensable constraints:**
+The following are physically indispensable and should appear in every optimization:
+- Klein–Gordon unit norm (mathematical necessity);
+- positive Rindler frequency (exterior algebra membership);
+- finite mean detector energy ⟨n̂_U⟩ (prevents divergence);
+- compact or exponentially localizable switching (operationally necessary).
+
+The following are desirable but can be treated parametrically:
+- finite bandwidth;
+- smooth spectral profile;
+- implementability by UDW detector.
+
+---
 
 ### 2. Mathematical formulation
 
-**Main structural gap (nonfatal, must be fixed before computation).** The project documents currently conflate three inequivalent quantities:
+**Is trace-distance optimization over detector modes the correct formulation?**
 
-- \(D_{\mathrm{ext}}\) in `research_question.md` — trace distance between the *full* exterior (wedge) restrictions, i.e. optimal discrimination with the whole exterior algebra;
-- \(D^{\max}_{\mathcal C}\) in the memorandum (Gap A) — Helstrom discrimination of the two *one-mode* reduced states of a single detector mode, optimized over the mode;
-- restricted-measurement performance (homodyne, heterodyne, photon counting) on that one mode.
+Yes. For equal priors, the Helstrom error is p_err = (1 − D)/2, where D is the trace distance. Maximizing D over the detector class is the correct decision-theoretic formulation. The expression
 
-These obey a strict hierarchy
-\[
-D_{\mathrm{ext}} \;\ge\; D_{k\text{-mode}} \;\ge\; D_{1\text{-mode}}(\mathcal C) \;\ge\; D_{\text{restricted meas.}},
-\]
-and multi-mode detectors can strictly beat any single mode. "Maximum operational distinguishability" (README, research question) must always name the class; Paper 1 as scoped computes the third quantity. This is a definitional fix, but a necessary one: without it, the headline claim of Paper 1 ("optimal") is ambiguous and reviewers of the eventual manuscript will object.
+D_C^{max} = sup_{ψ_R ∈ C} (1/2) ||ρ_ent(ψ_R) − ρ_sep(ψ_R)||_1
 
-**Attainability of the supremum.** The unit-KG-norm sphere in the one-particle space is not compact, and the map \(\psi_R \mapsto \frac12\|\rho_{\mathrm{ent}}(\psi_R)-\rho_{\mathrm{sep}}(\psi_R)\|_1\) is continuous but has no a priori coercivity. Without constraint 4 above, the supremum may fail to be attained and may be approached by IR- or horizon-degenerate sequences whose value depends on the infrared cutoff — which is precisely the numerical failure mode to fear. Either (a) impose an energy bound that restores the needed compactness, or (b) accept the supremum as cutoff-dependent and report \(\varepsilon\)-optimal sequences with explicit cutoff scans. Option (a) is scientifically cleaner.
+is well-defined provided C is a subset of the unit sphere in the one-particle Hilbert space of region I.
 
-**Reduction to known problems — yes at leading order, and this is the paper's backbone.** In the physically central regime of small exterior Alice tail, \(\alpha,\alpha'=O(\varepsilon)\), the covariance difference is linear in \((\alpha,\alpha')\) and bilinear in the overlaps, so maximizing the leading-order distinguishability over \(\psi_R\) subject to quadratic constraints is a Rayleigh-quotient / generalized-eigenvalue problem — a matched filter in Unruh noise, exactly as WP3 route 4 anticipates. Consequences:
+**Is the detector class too broad, too narrow, or ill-defined?**
 
-- Conjecture C-004 (optimal mode lies in the noise-weighted span of the exterior projections of \(\phi_A,\phi_A^*,\phi_B,\phi_B^*\)) is very plausibly a *provable first-order theorem*, reducing the infinite-dimensional optimization to an explicit ≤4-real-parameter problem. **Prove or refute this first.** If true, it is the core theorem of Paper 1; if false, the counterexample is itself informative.
-- The abstract optimization mathematics is standard. The novelty budget must therefore be spent on (i) the physically constrained class, (ii) exact/controlled discrimination, and (iii) the horizon phenomenology — not on the variational formalism itself.
+Currently **ill-defined** in one respect: the memorandum lists candidate constraints but does not commit to a specific set or ordering. This is acceptable for Stage 0, but the first computational step must fix C. I recommend starting with C_ideal (unit norm, positive frequency, finite mean energy) because it is mathematically clean, and then progressively tightening to C_local.
 
-**A useful structural observation** *(route corrected after full-text verification — see Addendum item 3)*. The separable output covariance \(\sigma_s\) (paper's Eq. (14)) is a general zero-mean one-mode Gaussian, not a thermal \(\propto\mathbb 1\) matrix. Nevertheless the reduction holds in full generality: Williamson-transform \(\sigma_s\) to \(\nu\mathbb 1\) with a symplectic \(S\); a further rotation (which preserves \(\nu\mathbb 1\)) then diagonalizes \(S\sigma S^{\mathsf T}\). For *every* detector mode the discrimination pair therefore reduces, by a common Gaussian unitary, to **(thermal state) vs (squeezed thermal state with aligned principal axes)**. This (a) simplifies the trace-distance computation (one squeezing parameter and two symplectic eigenvalues), and (b) sharpens the novelty search: the question "has one-mode thermal vs squeezed-thermal Helstrom discrimination been computed?" is much more searchable than the general problem. It plausibly has been treated at least numerically in the squeezing-verification / quantum-illumination-adjacent literature; this must be checked before novelty claims (see §3). Note this is exactly the memorandum's WP2 "alternative route", which should be promoted from alternative to the default first step.
+**Obvious reduction to a known problem?**
+
+For small exterior Alice overlap (α, α′ = O(ε)), the trace distance can be expanded perturbatively. To leading order, the distinguishability is proportional to a quadratic form in the overlap vector (α, α′, β, β′) weighted by the inverse covariance. After linearization, the mode optimization **does** reduce to a generalized eigenvalue problem or matched-filter problem: find ψ_R that maximizes a signal-to-noise ratio defined by the covariance difference.
+
+This perturbative reduction is known in the Gaussian discrimination literature (see Missing Literature below). The nontrivial content lies in the **nonlinear** regime and in whether the optimal mode under physical constraints differs from the perturbative optimum.
+
+---
 
 ### 3. Novelty
 
-**Assessment: plausible but unconfirmed (N1/N2), with two specific unchecked threats.** I found no evidence that the combined problem — physically constrained exterior-mode optimization + exact/controlled Helstrom error for the horizon state pair — has been solved. The 2013 localized-detection literature (L-002, L-003, L-004) optimizes *entanglement visible to localized modes* and studies mode mismatch; it does not pose or solve constrained minimum-error discrimination, and does not compute trace distance. It constrains the narrative but does not imply the proposed result.
+**Has this precise optimization already been solved?**
 
-**Threat (a) — mode-optimization side.** The entanglement-harvesting "partner mode" formalism and recent work explicitly constructing an *optimized detector mode* that upper-bounds the coupling of any region-I mode to a given field mode (e.g. the partner-formula line of work, arXiv:2504.18129 and references therein) is close in spirit to Gap A. Also directly relevant in method: M. Aspachs, G. Adesso, I. Fuentes, "Optimal quantum estimation of the Unruh–Hawking effect", PRL 105, 151301 (2010) — an optimality analysis (QFI/optimal POVM) in the same Rindler setting. Neither appears in the literature matrix. Neither, to my knowledge, solves the discrimination problem, but both must be audited before claiming Gap A is open.
+Not to my knowledge, but the **Dragan–Doukas–Martín-Martínez 2013** works (L-002, L-003 in the literature matrix) come closest and must be audited with extreme care. Those papers studied localized projective detection through a Rindler horizon, analyzed mode mismatch, and discussed optimal mode choices for entanglement detection. The key difference is that they focused on entanglement extraction (witnessing) rather than binary hypothesis testing with a separable comparator, and they did not frame the problem as trace-distance optimization over detector modes.
 
-**Threat (b) — Gaussian-discrimination side.** After the rotation reduction (§2), the problem is thermal vs squeezed-thermal one-mode discrimination. A targeted search of the squeezing-detection and Gaussian-discrimination literature (Olivares/Paris-type binary Gaussian discrimination; quantum illumination numerics, which routinely compute one-mode/two-mode Helstrom errors by Fock truncation) is required. If an exact or numerical treatment of precisely this pair exists, Gap B narrows to "certified error control + horizon parameter dependence", which is still publishable but must be scoped as such.
+Whether this distinction is sufficient for novelty is **borderline** and depends on:
+- whether the 2013 optimization choices (mode shape, frequency profile) already include the ansatz of Michalski & Dragan;
+- whether the perturbative matched-filter limit was already derived in those works.
 
-**Missing primary references** (should enter `references.bib` and the matrix):
-1. S. Pirandola and S. Lloyd, "Computable bounds for the discrimination of Gaussian states", *Phys. Rev. A* 78, 012331 (2008), arXiv:0806.1625 — quantum Chernoff bound for Gaussian states in closed form from symplectic data; often much tighter than fidelity-based bounds and directly applicable to the source state pair *now*, before any Fock-space numerics.
-2. J. Calsamiglia, R. Muñoz-Tapia, Ll. Masanes, A. Acín, E. Bagan, "Quantum Chernoff bound as a measure of distinguishability between density matrices: Application to qubit and Gaussian states", *Phys. Rev. A* 77, 032311 (2008).
-3. L. Banchi, S. L. Braunstein, S. Pirandola, "Quantum fidelity for arbitrary Gaussian states", *Phys. Rev. Lett.* 115, 260501 (2015) — the standard exact multimode Gaussian fidelity; needed for the replication audit of the paper's Eq. (15).
-4. F. A. Mele et al., "Optimal estimates of trace distance between bosonic Gaussian states and applications to learning", arXiv:2411.02368 — **note:** entry L-009 and `references.bib` currently cite the companion learning paper arXiv:2405.01431; the trace-distance-estimates results the matrix attributes to L-009 are in 2411.02368. Fix the citation.
-5. M. Aspachs, G. Adesso, I. Fuentes, PRL 105, 151301 (2010) — see threat (a).
-6. Partner-mode / optimized-detector-mode literature (Hotta–Trevison–Yamaguchi line; arXiv:2504.18129 as a recent entry point) — see threat (a).
-7. For the operational class: C. J. Fewster and R. Verch, "Quantum fields and local measurements", *Commun. Math. Phys.* 378, 851 (2020), and R. Sorkin's impossible-measurements argument — to ground which idealized measurements are causally admissible.
+**Primary missing references:**
+
+The literature matrix is a good start but omits several directly relevant areas:
+
+| Missing area | Suggested references | Relevance |
+|---|---|---|
+| Optimal quantum receivers for Gaussian hypothesis testing | R. S. Kennedy (1973); S. Dolinar (1973); more recently M. Takeoka & M. Sasaki reviews | Benchmark for non-Gaussian receiver performance vs. Helstrom bound |
+| Quantum Fisher information (QFI) for mode parameters | S. L. Braunstein & C. M. Caves (1994); M. G. A. Paris (2009) | Mode optimization may be rephrased as QFI maximization; known results could constrain or accelerate the optimization |
+| Gaussian state fidelity and trace-distance formulas | J. Twamley (2008); M. M. Wolf, G. Giedke & J. I. Cirac (2006) | May contain closed or semi-closed expressions applicable to the specific covariance pair |
+| No-go theorems for localization in RQFT | J. J. Bisognano & E. H. Wichmann (1976); G. L. Sewell (1982); R. Brunetti, D. Guido & R. Longo (2002) | These set fundamental limits on what positive-frequency localized observables can achieve; may constrain C_local or invalidate certain detector ansätze |
+| Optimal mode decomposition for field discrimination | J. Schliemann et al. (machine-learning approaches to CV state discrimination, 2023–2025) | Modern variational methods could provide a numerical route to mode optimization |
+
+**Does the 2013 localized-detection literature already imply the main proposed result?**
+
+Probably not directly, but it may imply the **perturbative** result. If Dragan et al. (2013) already optimized a localized mode for maximum entanglement detection through a horizon, and if their optimal mode coincides with the perturbative trace-distance maximizer, then the linear-regime result would not be new. The nonlinear (finite-α) optimization and the exact trace-distance calculation would still add value.
+
+**Recommendation:** before proceeding, the project must complete a systematic comparison of the 2013 detector ansatz with the Michalski–Dragan detector, equation by equation. If the 2013 optimization subsumes the source paper's construction, the project scope must narrow to the finite-α nonlinear regime or to exact trace distance.
+
+---
 
 ### 4. Operational meaning
 
-The proposed measurement is an **ideal global-mode observable**, not a realizable local detector. This is acceptable for Paper 1 *if and only if* the nested-class structure is adopted up front:
+**Does the proposed measurement correspond to an ideal global-mode observable, a realizable local detector, or neither?**
 
-- \(\mathcal C_{\mathrm{alg}}\): constraints 1–4 of §1 — the class Paper 1 optimizes over;
-- \(\mathcal C_{\mathrm{op}}\): additionally finite interaction time and bandwidth, implementable by spatially extended Unruh–DeWitt-type detectors (Lee–Fuentes, L-005; switching-function analysis, L-012).
+As noted above, it corresponds to an **ideal global-mode observable** within region I. It does not yet correspond to a realizable local detector. The minimum modifications needed are:
 
-Minimum modifications for physical interpretation: (i) present all Paper 1 results as statements about \(\mathcal C_{\mathrm{alg}}\), explicitly labelled; (ii) include at least a feasibility estimate (not a full analysis) of how much of the optimal distinguishability survives a crude member of \(\mathcal C_{\mathrm{op}}\), to preempt the obvious referee objection; (iii) align the README and research-question phrasing, which currently promise the "physically constrained detector" answer that Paper 1 as scoped does not deliver.
+1. Replace the single Rindler wave packet with a switching function convolved with the field (UDW detector);
+2. Impose finite interaction time and spatial profile;
+3. Accept that the optimal POVM for Helstrom discrimination may not be Gaussian and may require nonclassical resources (e.g., photon counting, Dolinar receiver, or conditional dynamics).
+
+The memorandum correctly identifies this gap in Gap B and Work Package 4. I endorse this structure but urge that C_local be defined **before** any optimization results are presented as "physical."
+
+---
 
 ### 5. Numerical feasibility
 
-**Feasible; the trace-distance step is not the hard part.** For the parameter range implied by the source paper (squeezing \(s\le 3\), so \(\bar n \sim \sinh^2 s + n_U \approx 10^2\)), zero-mean one-mode Gaussian states are comfortably representable in a truncated Fock basis: cutoffs of a few thousand give tail probabilities far below \(10^{-10}\), with rigorous tail bounds available from Markov-type inequalities on the number operator (thermal/squeezed-thermal photon-number distributions have known closed forms). Dense diagonalization at \(n_{\max}\sim 3\times 10^3\) is trivial on a laptop; \(\|\Delta\rho - \Delta\rho_{\mathrm{trunc}}\|_1\) is controlled by the sum of the two tail masses, giving certified error bars on \(D\). WP2 as written is sound.
+**Can the proposed trace-distance calculation and Fock-space truncation be performed with controlled error?**
 
-**The genuinely fragile steps are upstream and in the optimization loop:**
-1. the nested Bogoliubov/overlap integrals in 1+1 massless scalar theory, with oscillatory integrands and logarithmic IR sensitivity — integrate in \(\ln\Omega\), certify quadrature error, spot-check in arbitrary precision;
-2. cutoff dependence of the *optimum*: the most likely conceptual failure mode of the whole project is that the optimizer migrates to the boundary of the admissible class (horizon-hugging, IR-dominated modes) so that \(D^{\max}_{\mathcal C}\) is a cutoff artifact rather than physics. The mitigation is constraint 4 of §1 plus a mandatory cutoff-scan demonstrating a plateau;
-3. a mandatory analytic cross-check: the leading-order perturbative formula for \(D\) in the small-tail regime (from the C-004 theorem) must match the numerics in the appropriate limit.
+**Exact analytical trace distance:** For the specific pair of zero-mean one-mode Gaussian states generated by the source-paper construction, a closed formula is **not guaranteed** but is **plausible**. The two covariance matrices differ only through cross-terms proportional to α and α′. If both states can be simultaneously diagonalized by a symplectic transformation (e.g., if they share a common symplectic eigenbasis after a suitable rotation), then the trace distance reduces to a known expression for diagonal Gaussian states (thermal or squeezed thermal states).
 
-**A quantitative argument that Gap B is real** (strengthens the memorandum; should be added to it). Fuchs–van de Graaf gives \(1-F \le D \le \sqrt{1-F^2}\). In the weak-tail regime the states differ at first order in \(\varepsilon\): \(D=\Theta(\varepsilon)\) while \(1-F=\Theta(\varepsilon^2)\) (Bures metric is quadratic). The fidelity-derived *lower* bound on distinguishability is therefore parametrically loose — it underestimates the effect by a full power of \(\varepsilon\) exactly where the physics is most delicate. Exact or Chernoff-level treatment does not merely tighten constants; it changes the scaling of what can be claimed. Conversely, at the source paper's reported sweet spot (unaudited \(p_{e,\min}\lesssim 0.22\), i.e. \(F\approx 0.44\)), the FvG window is \(p_{e,\min}\in[\,\approx 0.05,\;\approx 0.22\,]\) — a factor ≳4 of ignorance in the headline number. Closing that window is a concrete, quotable improvement. Note also that the Pirandola–Lloyd Chernoff bound (missing ref. 1) yields a better upper bound on \(p_{e,\min}\) from covariance data alone, at essentially zero computational cost — do this before any Fock-space work as a sanity anchor.
+This should be the **first analytical attack**: attempt to find a common Gaussian unitary that diagonalizes both covariance matrices, or determine whether the covariance difference has rank 2 (which would allow a reduction to a 2-mode problem). If successful, this would eliminate the need for Fock-space truncation entirely.
+
+**Controlled Fock-space truncation:** If no closed form exists, truncation is defensible for moderate squeezing (s ≲ 3 as in the source paper). For a single-mode Gaussian state with mean photon number n̄, the probability mass outside the Fock sector n ≤ n_max is bounded by tail estimates for the thermal or squeezed thermal distribution. A certified bound can be derived using energy truncation: Tr(ρ P_{>n_max}) ≤ n̄ / (n_max + 1) (Markov-type) or tighter log-Sobolev bounds.
+
+The trace distance itself satisfies |D_trunc − D_exact| ≤ ||Δρ − Δρ_trunc||_1 ≤ 2 max_i ||ρ_i − ρ_i^{trunc}||_1, so truncation error can be bounded by the larger of the two tail errors. This is standard and defensible.
+
+**Most likely failure mode:** Risk 3 in the memorandum — the optimal detector converges to a trivial projection of the covariance difference, yielding only a marginal quantitative improvement. To mitigate this, the project should:
+- report the perturbative (linear) optimum analytically;
+- compare it to the nonlinear numerical optimum;
+- if they coincide, reframe the result as a **theorem** about the perturbative optimality of the matched mode, rather than as a numerical optimization paper.
+
+---
 
 ### 6. Scope discipline
 
-The claims and assumptions registers are exemplary for this stage; C-007/C-008 prohibitions are correct and should be enforced verbatim. Additional discipline items:
+**Which claims are justified, which are overstated, and which should be prohibited?**
 
-- Every distinguishability statement must name the measurement class (per the §2 hierarchy) and the copy count. Single-shot \(D\) small means \(p_{\mathrm{err}} = \tfrac12 - D/2\): "distinguishable in principle" must not drift toward "detectable".
-- Prohibit, additionally: "measurement of information behind the horizon", "entanglement escapes the black hole".
-- README/research-question overstatement: "maximum operational distinguishability … physically constrained detector" is the Stage 6 target, not the Paper 1 result — reword (see §4(iii)).
-- `paper_map.md` handles the \(p\lesssim 0.22\) number correctly (labelled as fidelity-derived bound). Keep that labelling everywhere.
+The claims register (C-001 through C-008) is admirably disciplined. I agree with the current status assignments and add the following assessments:
+
+| Claim | Assessment |
+|---|---|
+| C-001 (source exhibits nonzero distinguishability) | Correctly marked as Source claim. Requires independent numerical verification before use. |
+| C-002 (source detector not optimal) | Correctly marked. Textually confirmed in the source paper. Safe. |
+| C-003 (exact trace distance improves fidelity bounds) | Hypothesis. Plausible but not guaranteed. The fidelity bounds may already be tight for this state family. Test with Holevo (L-010) bounds before committing. |
+| C-004 (optimal mode in finite span) | Conjecture. Do not state as result. Could be proved or disproved in the perturbative regime. |
+| C-005 (optimization yields materially lower error) | Open empirical claim. This is the main bet of the project. Worth testing. |
+| C-006 (effect survives finite constraints) | Open physical claim. Should be a **separate paper** (Paper 2), not part of Paper 1. |
+| C-007 (sufficient for black-hole entropy) | Correctly prohibited. Keep prohibited. |
+| C-008 (contributes to information paradox) | Correctly prohibited. Keep prohibited. |
+
+**Overstated elements in the current documents:**
+- The memorandum occasionally writes as if the detector mode is "chosen" or "optimized" without specifying C. This must be tightened: every optimization result must carry the constraint set explicitly.
+- The term "physically admissible" is used before C is fully defined. Recommend replacing with "algebraically admissible" or specifying the constraint set in the same sentence.
+
+**Prohibited claims (should remain prohibited):**
+- Any statement implying information transfer from behind the horizon.
+- Any claim that the mechanism contributes to unitarity restoration without capacity and scaling analysis.
+- Any claim of "optimality" without specifying the constraint set C.
+
+---
+
+## Summary answers to the 16 instruction questions
+
+| # | Question | Brief answer |
+|---|---|---|
+| A1 | Physically meaningful detector class? | Yes for ideal global modes; no for local detectors without additional constraints. Define C_ideal and C_local separately. |
+| A2 | Hidden nonlocal access? | No causal violation, but optimal mode may require noncompact support. Remediable by the two-class hierarchy. |
+| A3 | Correlation vs. transmission distinction? | Correctly stated in the memorandum. Maintain this discipline throughout. |
+| A4 | Indispensable constraints? | KG norm, positive frequency, finite energy, compact switching. |
+| B5 | Correct optimization formulation? | Yes. Standard Helstrom formulation. |
+| B6 | Class too broad/narrow/ill-defined? | Ill-defined in one respect: constraint set not yet fixed. Fix before computation. |
+| B7 | Reduction to known problem? | Perturbative reduction to generalized eigenvalue / matched-filter problem is likely. Nonlinear regime is the novel part. |
+| C8 | Already solved? | Not directly, but Dragan et al. 2013 may subsume the perturbative limit. Audit required. |
+| C9 | Missing primary references? | Yes: optimal receiver theory, QFI mode optimization, no-go localization theorems, machine-learning variational methods. See list above. |
+| C10 | 2013 literature implies the result? | May imply the perturbative result. Not yet determined. Requires equation-by-equation comparison. |
+| D11 | Closed trace-distance formula likely? | Plausible if common symplectic diagonalization exists. Should be attempted first. |
+| D12 | Controlled truncation defensible? | Yes for s ≲ 3. Use energy tail bounds. |
+| D13 | Most likely failure mode? | Optimal mode is trivial or perturbatively obvious; or effect vanishes under local constraints. |
+| E14 | Smallest publishable result? | Exact or rigorously bounded trace distance for the source state pair + perturbative optimal mode theorem. |
+| E15 | Overstated claims? | "Physically admissible" used before C is defined; detector described as operational without local constraints. |
+| E16 | Proceed, reformulate, or stop? | **Proceed after specified reformulation.** See below. |
 
 ---
 
 ## Recommendation
 
-- [ ] Proceed substantially as proposed.
-- [x] **Proceed only after specified reformulation.**
-- [ ] Merge with an already known problem/result.
-- [ ] Stop this direction because of a fundamental flaw.
+**Proceed only after specified reformulation.**
 
-**No fatal objection was identified.** The physical premise is sound, the correlation-vs-signalling distinction is correctly drawn, the numerical route is realistic, and the claims discipline is unusually good. The required reformulation is definitional and literature-side, not conceptual, and is listed below.
+The project is physically coherent, mathematically well-formulated, and potentially novel. However, three issues must be resolved before substantial computation begins:
 
-## Required changes
+1. **The detector class must be split into C_ideal and C_local**, with the ideal-mode optimization performed first and the local-detector constraint added as a separate work package. Do not present ideal-mode optima as operational results.
+2. **The 2013 Dragan–Doukas–Martín-Martínez literature must be systematically compared** to determine whether the perturbative mode optimization is already implied by prior work.
+3. **A closed trace-distance formula must be attempted first** via common symplectic diagonalization before resorting to Fock-space truncation.
 
-1. **Fix the object hierarchy.** Define \(D_{\mathrm{ext}} \ge D_{k\text{-mode}} \ge D_{1\text{-mode}}(\mathcal C) \ge D_{\text{restricted}}\) once, in `research_question.md`, and state explicitly that Paper 1 computes \(D_{1\text{-mode}}(\mathcal C)\). Reword README accordingly.
-2. **Make the optimization well-posed.** Add an energy-type coercivity constraint (Minkowski energy or equivalent) to the definition of \(\mathcal C\); treat attainability of the supremum explicitly; make the two nested classes (\(\mathcal C_{\mathrm{alg}}\), \(\mathcal C_{\mathrm{op}}\)) part of the formulation rather than a risk mitigation.
-3. **Close the two novelty threats before replication:** (a) partner-mode/optimized-mode harvesting literature + Aspachs–Adesso–Fuentes; (b) thermal-vs-squeezed-thermal one-mode Helstrom discrimination in the squeezing-verification / Gaussian-discrimination literature (search enabled by the rotation reduction in §2).
-4. **Correct and extend the bibliography:** fix L-009 (arXiv:2411.02368, not 2405.01431); add Pirandola–Lloyd (arXiv:0806.1625), Calsamiglia et al. (arXiv:0708.2343), Banchi–Braunstein–Pirandola (PRL 115, 260501; arXiv:1507.01941), Aspachs–Adesso–Fuentes (arXiv:1007.0389), Fewster–Verch and Sorkin.
-5. **Reorder Work Package 3:** attempt the proof of C-004 (finite-span, generalized-eigenvalue reduction at leading order) *before* large-scale numerical optimization; add the perturbative-vs-numerical cross-check and the cutoff-plateau demonstration as mandatory controls in WP2/WP3.
+If these three steps are completed and the results remain nontrivial, the project should proceed to full replication and Paper 1.
+
+---
+
+## Required changes before proceeding
+
+1. **Define C_ideal and C_local explicitly** in `research_question.md` or a new `detector_classes.md`. Every optimization result must state which class it belongs to.
+2. **Audit Dragan et al. 2013 equations** against the source-paper detector ansatz. Document whether the perturbative optimum is new.
+3. **Attempt symplectic diagonalization** of the two output covariance matrices. If successful, derive closed trace-distance formula. If unsuccessful, document why and proceed to truncation with certified bounds.
+4. **Add missing literature** to the matrix: Kennedy/Dolinar receivers, QFI for mode optimization, Bisognano–Wichmann/Sewell localization no-go theorems, recent variational CV discrimination methods.
+5. **Reframe C-006** (finite-constraint robustness) as Paper 2, not part of Paper 1.
+
+---
 
 ## Optional extensions
 
-1. Compute the Pirandola–Lloyd quantum Chernoff bound for the source configuration immediately (covariance data only); it will likely beat the fidelity upper bound on \(p_{e,\min}\) and provides a free early result plus a strong sanity anchor for the later exact computation.
-2. Exploit the thermal vs squeezed-thermal normal form for a possible semi-analytic trace distance (one rotation + Williamson data), before resorting to brute-force Fock diagonalization.
+1. **Reformulate mode optimization as QFI maximization** — this may connect to established literature and provide bounds on the discrimination error via quantum Cramér–Rao bounds.
+2. **Include entanglement-of-formation or negativity comparison** — if the optimal mode also maximizes a known entanglement measure, the result links hypothesis testing to entanglement quantification.
+3. **Consider the anti-de Sitter / Rindler analogue** — the same mathematics applies to AdS-Rindler wedges, where the exterior algebra has a well-known holographic interpretation. This could broaden the paper's audience.
 
-## Minimal publishable target
-
-A single coherent paper containing: (i) the admissible-class definition with the leading-order optimality theorem (C-004 proven: matched-filter/generalized-eigenvalue solution with Unruh-noise weighting); (ii) certified Helstrom error (with rigorous truncation bounds) for the source configuration and for the optimized mode, with quantified improvement; (iii) the parametric-gap demonstration — \(D=\Theta(\varepsilon)\) vs fidelity-bound \(\Theta(\varepsilon^2)\) in the weak-tail regime, plus closure of the factor-~4 FvG window at the sweet spot; (iv) Helstrom vs homodyne/heterodyne comparison. If (i) turns out to be known or trivial, items (ii)–(iv) alone are borderline as a paper; in that contingency, promote the robustness scan (Gap C) into Paper 1.
-
-## Suggested next step
-
-A 1–2 week targeted prior-art check on the two novelty threats (Required change 3), concurrently with drafting the precise definition of \(\mathcal C\) (Required changes 1–2). If both threats clear, proceed to Stage 1 (source-paper audit) exactly as roadmapped; the decision gate in `roadmap.md` Stage 0 is then satisfied from this reviewer's side.
-
-## Addendum — verification against the full text (arXiv:2512.24424v2, dated 2026-07-08)
-
-The full text was provided after the initial review. Findings:
-
-**1. The repository's equation map is accurate.** Spot-checked item by item against the paper: Eqs. (1)–(35) are mapped correctly in `01_source_paper/paper_map.md` (only the trivial Eq. (36), the Bose–Einstein distribution of Unruh particles, is unmapped). Verbatim confirmations: the detector ansatz Eq. (23) is described as "while not necessarily optimal for the discrimination task, suffices to demonstrate a finite degree of distinguishability" (confirms C-002 and Gap A); \(p_{e,\min}\lesssim 0.22\) at \(s=3\), \(N=6\), \(\Lambda = c/2L\) (Fig. 6); the localization grounding is the paper's own (it cites Paley–Wiener, Reeh–Schlieder and Hegerfeldt explicitly), matching §1 of this review; the open Zenodo dataset exists (10.5281/zenodo.20801173), so audit priority 4 is actionable.
-
-**2. Fidelity convention.** The paper's Eq. (15) (Scutaru form) is the *squared-overlap* fidelity, and its Eqs. (16)–(17) are the standard fidelity bounds \(\tfrac12(1-\sqrt{1-F}) \le p_{e,\min} \le \tfrac12\sqrt F\). At the sweet spot, \(p\le\tfrac12\sqrt F = 0.22\) gives \(F\approx 0.19\). The FvG-window statement in §5 is unchanged: \(p_{e,\min}\in[\approx 0.05,\ 0.22]\), a factor ≳4 of ignorance. The weak-tail scaling argument is also confirmed structurally: by Eqs. (13)–(14), the covariance difference is *exactly* the \(2\sinh(2s)\) cross block, bilinear in the (Alice)×(Bob) overlaps — so \(\Delta\rho = \Theta(\varepsilon)\) with \(\alpha,\alpha'=O(\varepsilon)\), while \(1-F=\Theta(\varepsilon^2)\), as claimed.
-
-**3. Correction to this review (§2, structural observation).** \(\sigma_s\) in Eq. (14) is *not* \(\propto\mathbb 1\): it retains the \(\sinh^2 s\) local terms (including \(\alpha\)-tail and Bogoliubov \(\beta'\) contributions) and an off-diagonal \(2\,\mathrm{Im}(\beta\beta'+\alpha\alpha')\) term. The claimed normal form (thermal vs squeezed-thermal, aligned axes) survives in full generality, but via Williamson + rotation rather than a single rotation. The novelty-search implication and the computational simplification are unchanged — in fact strengthened, since the reduction now applies to any zero-mean one-mode pair.
-
-**4. The optimization target is sharper than the memorandum states.** Eq. (23) reveals that the source detector is the *equal-weight* superposition of the region-I projections of \(\phi_A\) (left-moving sector, \(k<-\Lambda\)) and \(\phi_B\) (right-moving sector, \(k>\Lambda\)); the paper notes (its Ref. [40]) that left- and right-movers decompose into disjoint Rindler sectors, so the two components are orthogonal. The minimal nontrivial optimization family is therefore explicit: \(\psi_R(c_A,c_B) = c_A\,\hat\psi_A + c_B\,\hat\psi_B\) with \(|c_A|^2+|c_B|^2=1\), plus Unruh-noise-weighted spectral reshaping within each sector. This family strictly contains the source ansatz \((c_A=c_B\) up to normalization), so optimizing over it yields a guaranteed, easily quantifiable improvement result — or a proof that equal weighting is optimal, which would be equally publishable content. This makes conjecture C-004 still more plausible and lowers the risk of WP3 substantially. Recommend recording this family in the memorandum as the WP3 starting point.
-
-**5. Interpretation discipline.** The paper's conclusions ("this does not imply any violation of causality or signal transmission…") are aligned with the repository's restraint rules; no divergence found between the source paper's claims and the repo's characterization of them.
-
-**Recommendation after full-text verification: unchanged** — proceed only after the reformulation specified in Required changes 1–5.
+---
 
 ## Confidential reviewer notes
 
-The project's epistemic infrastructure (claims/assumptions registers, prohibited-phrasing lists, staged decision gates) is well above community practice and materially reduces the overclaiming risk that usually attends horizon-information results. The main residual risk to the programme is not physics but positioning: the strongest defensible framing of Paper 1 is "optimal exterior mode and exact discrimination for a horizon-generated Gaussian pair", i.e. a quantitative operational result in relativistic quantum information — not a statement about black-hole information. The registers already encode this; hold that line in the manuscript stage.
+- The source paper's claim that the detector is "not necessarily optimal" is a genuine opening, but the size of the opening is unknown. The fidelity-based bound p_e ≲ 0.22 could be far from tight. The most valuable first result would be to determine whether the exact Helstrom error is significantly lower (e.g., < 0.15) or nearly saturated by the fidelity bound.
+- The risk that the optimal mode is "obvious" is real but manageable. Even if the perturbative optimum is a simple matched filter, proving that it remains optimal into the nonlinear regime would be a nontrivial theorem.
+- I would be willing to review the formal derivations during the replication phase and would consider substantive contribution if the project proceeds. No authorship is claimed or expected from this review.
+
+---
+
+*End of report.*

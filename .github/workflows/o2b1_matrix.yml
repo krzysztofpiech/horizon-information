@@ -1,0 +1,62 @@
+# O2b1 moderate-cutoff direct-D ranking — manual matrix run.
+# Canonical copy: reviews/optimization/C_claude/o2b1_handoff/workflow/o2b1_matrix.yml
+# Dispatch from the branch that contains the handoff package.
+# Stage 1 only: nmax in {600, 1000}. nmax=1400 (top-4) is a separate later
+# dispatch after the ranking of stage 1 is known; nmax > 1400 is out of scope.
+
+name: o2b1-direct-d-matrix
+
+on:
+  workflow_dispatch:
+    inputs:
+      nmax_list:
+        description: "comma-separated cutoffs (stage 1: 600,1000)"
+        default: "600,1000"
+        required: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      nmax: ${{ steps.mk.outputs.nmax }}
+    steps:
+      - id: mk
+        run: |
+          echo "nmax=[$(echo '${{ inputs.nmax_list }}' | sed 's/[^0-9,]//g')]" >> "$GITHUB_OUTPUT"
+
+  task:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        point: [L1, L2, L3, L4, L5, M1, M2, C24, SRC, S1A]
+        nmax: ${{ fromJson(needs.plan.outputs.nmax) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned dependencies
+        run: pip install -r reviews/optimization/C_claude/o2b1_handoff/requirements.txt
+      - name: Smoke test (fast, pinned tolerances)
+        run: |
+          cd reviews/optimization/C_claude/o2b1_handoff
+          python3 o2b1_runner.py --smoke --outdir "$RUNNER_TEMP/smoke"
+      - name: Run single task
+        run: |
+          cd reviews/optimization/C_claude/o2b1_handoff
+          python3 o2b1_runner.py --point-id "${{ matrix.point }}" \
+            --nmax "${{ matrix.nmax }}" --outdir "$RUNNER_TEMP/out" --resume
+      - name: Upload artifact (one per task)
+        uses: actions/upload-artifact@v4
+        with:
+          name: o2b1-${{ matrix.point }}-n${{ matrix.nmax }}
+          path: ${{ runner.temp }}/out/
+          if-no-files-found: error
+          retention-days: 30
+
+  # After all matrix jobs: download artifacts locally (gh run download) and
+  # run merge_results.py; merging is intentionally NOT done in CI so the
+  # ranking step stays reviewable and reproducible offline. See RUNBOOK.md.
