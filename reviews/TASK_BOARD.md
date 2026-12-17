@@ -43,13 +43,22 @@ A model that cannot push to GitHub returns a zip to the project owner.
 
 ## 2. Assignments
 
+**Update 2026-12-17:**
+
+- GLM (Z) is unavailable (no subscription). Its verifier roles are
+  reassigned below; the verifier must still come from a different
+  provider than the producer.
+- **Astra (A) is now the coordinator.**
+- The coordinator does not accept its own work. Acceptance of task A and
+  of any task Astra produces stays with the project owner.
+
 | Task | Producer | Verifier | Status |
 |---|---|---|---|
 | A — Stage 1 critical audit | A | (review task) | ready: `reviews/stage1/tasks/A_ASTRA_STAGE1_CRITICAL_AUDIT.md` |
 | T1 — fix O2b2a diagnostic columns | K | C's O2b2 input check (exists) | ready |
-| T2 — homodyne / heterodyne vs Helstrom | K | Z | ready |
+| T2 — homodyne / heterodyne vs Helstrom | K | X (Codex); fallback G | ready |
 | T3 — robustness in N, Λ, s | G | K (after T2) | wait for Astra's verdict if it is REFORMULATE |
-| T4 — mathematical foundations (+ Lean 4) | M | Z (+ Lean compiler) | ready |
+| T4 — mathematical foundations (+ Lean 4) | M | X (Codex) or G, plus the Lean compiler | ready |
 
 ## 3. Task specifications
 

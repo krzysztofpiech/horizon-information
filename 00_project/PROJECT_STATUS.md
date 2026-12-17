@@ -134,3 +134,37 @@ interest as author of the replicated result:
 - The residual differences, up to 1.7×10⁻⁸, are explained by O2b2's
   production quadrature error.
 - That error is within O2b2's declared budget.
+
+## 9. Pitfalls that caused real errors in this project (read before computing)
+
+1. **Uniform k grid.** A uniform k grid under-resolved the low-k Unruh
+   integrand. It produced errors of 6.7×10⁻³ in F at the old working point
+   and 6.5×10⁻² at aL = 100. Use a geometric or piecewise k grid and test
+   local resolution, not only point counts (Stage 1A).
+2. **Complex branch.** The left-sector factor (l/a)^{ik/a} needs the
+   principal branch of the logarithm. A wrong branch changes overlaps by
+   factors e^{2πκ/a}. This was checked against the authors' Mathematica
+   notebook and against direct x-space integrals.
+3. **QCB normalization.** One implementation missed a factor 2 (Kimi G1d).
+   Always check the QCB against the analytic thermal-pair benchmark.
+4. **Phase must be periodic.** Clipping the phase at ±π created a fake
+   "negative-phase" candidate (O2a). Wrap phases and use circular distances.
+5. **Fock construction.** The gentle-measurement certificate holds for
+   exact projections PρP. Building the state directly in the truncated
+   space differs by ~10⁻⁹ in p. Build in nmax + 600 and project (O2b2).
+6. **Fidelity of nearly equal states.** The double-precision formula
+   cancels catastrophically when 1 − F ~ 10⁻¹⁴. Use ≥ 50-digit arithmetic
+   (O2b2 §5).
+7. **Fabricated diagnostics.** In O2b2a, neighbour rows repeated the
+   centre's F, QCB and ν. Recompute at least a sample of every table you
+   accept. Full-precision values next to rounded values are a warning sign.
+8. **Metadata drift.** In C2b, a CSV did not match the script that
+   supposedly generated it. Scripts must write their CSVs directly and
+   assert row counts.
+9. **Containers are ephemeral.** Commit and push after every stage; write
+   stage-resumable scripts (`--resume`). One container was lost mid-project.
+10. **Over-claiming.** Use "best located candidate", never "optimum". The
+    valley is nearly flat. No black-hole information claims. Also, the
+    packets straddle the horizon at the working points (≈ 0.21 L at L1,
+    0.026 L at the source), so do not use the "tail behind the horizon"
+    narrative before Stage 1 quantifies it.
