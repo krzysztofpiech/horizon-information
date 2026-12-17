@@ -1,0 +1,6 @@
+{
+  "name": "Horizon Information Project Console",
+  "description": "An interactive scientific portal, operational distinguishability simulator, and Stage 0 research auditor for the Horizon Information Project.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
