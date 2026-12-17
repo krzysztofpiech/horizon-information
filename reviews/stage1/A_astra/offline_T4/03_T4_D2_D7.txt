@@ -1,0 +1,10 @@
+Kontynuuj T4 po utrwaleniu obu odpowiedzi D1. Bez dostępu do plików odpowiedz w czacie. Dla każdej pozycji podaj precyzyjne założenia, niezależne wyprowadzenie, test graniczny i werdykt CORRECT AS USED / CORRECT WITH CAVEAT / INCORRECT. Rozróżnij kroki wykonane i założone.
+
+D2. Dla jednomodowych stanów gaussowskich o tych samych średnich i w konwencji σ_vac=I, wzór (15) brzmi F = 2/[√(Δ+δ)−√δ], Δ = det(σ_E + σ_S), δ = (det σ_E−1)(det σ_S−1). Sprawdź konwencję wierności i granice Helstroma dla równych szans. D to połowa normy śladowej różnicy, p_H = (1−D)/2.
+D3. Dla jednomodowego stanu gaussowskiego o zerowych średnich sprawdź G(z)=Tr[ρ z^n̂]=2/√det[(1−z)σ+(1+z)I]. Wyprowadź zakres rzeczywistych z ≥ 0, w tym z > 1, oraz omów próżnię.
+D4. Dla 1<z<z_max uzasadnij P(n>N) ≤ G(z)/z^(N+1).
+D5. Niech P zachowuje poziomy n≤N i ε_i=Tr[(1−P)ρ_i]. Sprawdź |D(ρ1,ρ2)−D(Pρ1P,Pρ2P)| ≤ √ε1+√ε2. Podaj dokładnie wersję użytego lematu o łagodnym pomiarze i omów renormalizację.
+D6. Sprawdź |Δp_H| ≤ [√(1−F(E,E′))+√(1−F(S,S′))]/2 przy zaburzeniu macierzy obu stanów.
+D7. Według (30) dla rzeczywistych k,l ≠ 0 i a>0 współczynnik C(k,l) = i exp(πk/(2a)) (l/a)^(ik/a) [sgn(k)+sgn(l)] Γ(1−ik/a) / [4π√|kl|]. Sprawdź C(−κ,−λ)=conj(C(κ,λ)) dla κ,λ>0 na gałęzi głównej. Wskaż jawnie wartość argumentu na ujemnej półosi.
+
+Zachowaj raport M_T4_BLIND z D1–D7 przed poznaniem odpowiedzi innych recenzentów. Lean 4 opcjonalnie, tylko przy rzeczywiście dostępnym środowisku z ustaloną wersją Mathlib. Przy braku wykonawcy nie deklaruj kompilacji.
