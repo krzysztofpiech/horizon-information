@@ -35,7 +35,9 @@ continues from the last finished stage.
 | stage | wall time | peak memory |
 |---|---|---|
 | inputs (17 covariance + 17 Fock evaluations at nmax ≤ 1400) | ~40 s | < 1 GB |
-| fock (3 points × 4 cutoffs, projection from nmax+600; 3600-dim build at the top) | see report | ~2 GB |
-| quadrature (3 points × 3 refined grids) | see report | < 2 GB |
-| stencil (2 × 27 + 2 direct-D evaluations at nmax = 1000) | see report | < 1 GB |
+| fock (3 points × 4 cutoffs, projection from nmax+600; 4200-dim margin check) | ~6 min | ~2 GB |
+| quadrature (3 points × 3 refined grids) | ~3 min | < 2 GB |
+| stencil (2 × 27 + 2 direct-D evaluations at nmax = 1000) | ~4 min | < 1 GB |
 | budget | < 1 s | — |
+
+Measured total for `fock quadrature stencil`: 811 s.
