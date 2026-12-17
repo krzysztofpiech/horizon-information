@@ -46,7 +46,8 @@ asks two questions:
 | K3: piecewise quadrature cross-check | accepted | `reviews/optimization/K_kimi/o2b1_piecewise_xcheck/` |
 | O2b2a: local sensitivity (Kimi) | verdict valid; diagnostic columns defective | `reviews/optimization/K_kimi/o2b2a_sensitivity/` |
 | **O2b2: certification** | **done: L1 CERTIFIED BELOW SOURCE** | `reviews/optimization/C_claude/o2b2/C_O2B2_REPORT.md` |
-| O2b3: independent replication | **next; open to another model** | `reviews/optimization/tasks/O2B3_INDEPENDENT_REPLICATION.md` |
+| **O2b3: independent replication (X, OpenAI Codex)** | **ACCEPTED: replicated within 2×10⁻⁸** | `reviews/optimization/O2B3_ACCEPTANCE.md` |
+| Stage 1 / critical audit of foundations | **next; proposed reviewer: Astra** | §5 below; `reviews/stage1/REVIEWER_INSTRUCTIONS_FORMALIZATION.md` |
 
 ## 4. Current best numbers
 
@@ -58,6 +59,8 @@ Model: N = 6, Λ = c/2L, s = 3, c = L = 1. Detector family: ψ_R ∝ c_A ψ_A + 
 | **L1: best located candidate** | 4.7890625 | 1.8140625 | 2.638219114160645 | **0.0781250** | ±1.4×10⁻⁷ |
 
 - L1 reduces the Helstrom error by **22.65 %**.
+- **Status: verified result (computational).** Two independent
+  implementations agree within 2×10⁻⁸ (O2b2 by C; O2b3 by X, OpenAI Codex).
 - Fock truncation is rigorously certified.
 - Quadrature is convergence-checked, not interval-certified.
 - The L1 optimum location is not determined. The valley is nearly flat, and
@@ -69,29 +72,34 @@ quadrature-checked below the source detector*. Not allowed: *optimum*.
 
 ## 5. Open problems, in priority order
 
-1. **O2b3: independent end-to-end replication** of L1 and SRC by a model
-   other than C. Ready-to-run task:
-   `reviews/optimization/tasks/O2B3_INDEPENDENT_REPLICATION.md`. It promotes
-   the result from provisional to verified.
+1. **Stage 1 formalization and critical audit of foundations (issue #3).**
+   Proposed reviewer: Astra. The verdict should be proceed / reformulate /
+   stop, as in Stage 0. Questions:
+   1. Is the two-sector detector family physically admissible (positive
+      frequency, region I, normalization)? Define the classes C_alg and
+      C_op, and state the hierarchy
+      D_ext ≥ D_k-mode ≥ D_1-mode(C) ≥ D_restricted.
+   2. At aL ≈ 4.8, Alice's packet centre lies only ≈ 0.21 L behind the
+      horizon for a packet of width L; at the source working point it lies
+      0.026 L behind. How much of the packet is really behind the horizon,
+      and is the "tail behind the horizon" narrative justified at all?
+   3. Do the stationary Rindler approximation and the neglected packet
+      propagation undermine the L1 advantage?
+   4. Does the nearly flat valley (curvature along it ~600× smaller than
+      across it) have a simple interpretation, e.g. a conserved quantity
+      along which detectors are nearly equivalent?
 2. **Project audit of O2b2a.** Kimi's neighbour rows repeat the centre's F,
    QCB and ν values instead of computing them; details in `C_O2B2_REPORT.md`
    §2.
-3. **Stage 1 formalization (issue #3).** Tasks:
-   - define the detector classes C_alg and C_op;
-   - state the hierarchy D_ext ≥ D_k-mode ≥ D_1-mode(C) ≥ D_restricted;
-   - give the physical interpretation of the low-acceleration valley. At
-     aL ≈ 4.8, Alice's packet centre is only ≈ 0.21 L behind the horizon for
-     a packet of width L, so how much of the packet lies outside must be
-     quantified before any "tail behind the horizon" narrative is used.
-4. **Paper content still missing:**
+3. **Paper content still missing:**
    - homodyne/heterodyne performance at L1 and SRC;
    - robustness in N, Λ and s;
    - an updated literature/novelty search (the source paper has now been
      public for 5 months).
-5. **Housekeeping:**
+4. **Housekeeping:**
    - merge into `main`;
-   - update `00_project/claims_register.md`;
-   - close issues #2, #3, #5 and #6 when their criteria are met.
+   - close issue #6 (its completion criteria appear to be met) and later
+     issues #2, #3 and #5.
 
 ## 6. How to run the certified computation
 
@@ -113,6 +121,14 @@ Expected run time: about 15 minutes on 4 CPU cores.
 - Do not trust any number without recomputing it. One defect of exactly this
   kind (copied diagnostic columns) was found in O2b2a.
 
-## 8. X branch addendum — 2026-12-17
+## 8. O2b3 accepted — 2026-12-17
 
-O2b3 is complete on this branch, pending project lead review. This supersedes the “next” label above for this branch only. See [X report](../reviews/optimization/X_codex/o2b3/X_O2B3_REPORT.md). All seven comparisons passed. A separate computational worker received no §5 values. The coordinator saw §5 at intake. The projected error reduction at 2200 levels was 0.0228804482. Quadrature remains convergence-tested only. No detector search or change to O2b2 results. Next suggested review is O2b2a diagnostic columns.
+X's replication (`reviews/optimization/X_codex/o2b3/X_O2B3_REPORT.md`,
+merged from `ai/X-o2b3-independent-replication-v01`) was accepted by the
+project lead after a technical check by C, who declared a conflict of
+interest as author of the replicated result:
+`reviews/optimization/O2B3_ACCEPTANCE.md`.
+
+- The residual differences, up to 1.7×10⁻⁸, are explained by O2b2's
+  production quadrature error.
+- That error is within O2b2's declared budget.

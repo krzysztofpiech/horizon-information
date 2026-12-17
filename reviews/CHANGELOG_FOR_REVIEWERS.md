@@ -2,6 +2,19 @@
 
 This file records changes that affect reviewer instructions, file locations or scientific scope. Reviewers must read the newest entry before starting a new task.
 
+## 2026-12-17 — O2b3 accepted: the L1 result is independently replicated
+
+The independent replication by reviewer X (OpenAI Codex) agrees with O2b2
+within 2×10⁻⁸ and is accepted:
+
+- acceptance record: `reviews/optimization/O2B3_ACCEPTANCE.md`;
+- replication files: `reviews/optimization/X_codex/o2b3/`.
+
+Claims C-003 and C-005 in `00_project/claims_register.md` are now
+**verified results (computational)**, with the qualifications recorded
+there. The next major step is the Stage 1 formalization and critical audit
+of foundations; its questions are in `00_project/PROJECT_STATUS.md` §5.
+
 ## 2026-12-17 — O2b2 certification done; project status and replication task added
 
 Start with **`00_project/PROJECT_STATUS.md`**: it summarizes the whole project,
