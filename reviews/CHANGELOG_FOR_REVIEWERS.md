@@ -2,6 +2,44 @@
 
 This file records changes that affect reviewer instructions, file locations or scientific scope. Reviewers must read the newest entry before starting a new task.
 
+## 2026-12-17 — O2b2 certification done; project status and replication task added
+
+Start with **`00_project/PROJECT_STATUS.md`**: it summarizes the whole project,
+current numbers and open tasks, and lets you resume without earlier chats.
+
+### Where to work
+
+Current work is on branch `claude/github-repo-access-hw6bmg`. `main` is far
+behind. Branch from `claude/github-repo-access-hw6bmg` until the project lead
+merges it into `main`.
+
+### New result
+
+O2b2 (`reviews/optimization/C_claude/o2b2/C_O2B2_REPORT.md`):
+**L1 CERTIFIED BELOW SOURCE**.
+
+| detector | p_H | error |
+|---|---|---|
+| L1 | 0.0781250 | ±2×10⁻⁷ |
+| source | 0.1010055 | ±3×10⁻⁷ |
+
+L1 reduces the Helstrom error by 22.65 %. Fock truncation is certified;
+quadrature is convergence-checked only. "Optimum" remains prohibited.
+
+### Corrections recorded
+
+- Kimi O2b2a: the F, QCB and ν columns of all neighbour rows were copied
+  from the centre, not computed. The objective p and the verdict are valid.
+- Fock construction: the gentle-measurement certificate requires exact
+  projections PρP. The earlier direct truncated build differed from them by
+  ~10⁻⁹ in p. O2b2 uses exact projections.
+
+### Open task for a model other than Claude
+
+`reviews/optimization/tasks/O2B3_INDEPENDENT_REPLICATION.md`: independent
+end-to-end replication of L1 and the source detector, with a blind-first
+protocol.
+
 ## 2026-07-12 — Zenodo notebook archived and Gemini workflow corrected
 
 ### Frozen computational supplement
