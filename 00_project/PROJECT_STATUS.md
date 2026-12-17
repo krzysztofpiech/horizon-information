@@ -47,7 +47,7 @@ asks two questions:
 | O2b2a: local sensitivity (Kimi) | verdict valid; diagnostic columns defective | `reviews/optimization/K_kimi/o2b2a_sensitivity/` |
 | **O2b2: certification** | **done: L1 CERTIFIED BELOW SOURCE** | `reviews/optimization/C_claude/o2b2/C_O2B2_REPORT.md` |
 | **O2b3: independent replication (X, OpenAI Codex)** | **ACCEPTED: replicated within 2×10⁻⁸** | `reviews/optimization/O2B3_ACCEPTANCE.md` |
-| Stage 1 / critical audit of foundations | **next; proposed reviewer: Astra** | §5 below; `reviews/stage1/REVIEWER_INSTRUCTIONS_FORMALIZATION.md` |
+| Stage 1 / critical audit of foundations | **next; task ready for Astra** | `reviews/stage1/tasks/A_ASTRA_STAGE1_CRITICAL_AUDIT.md` |
 
 ## 4. Current best numbers
 
