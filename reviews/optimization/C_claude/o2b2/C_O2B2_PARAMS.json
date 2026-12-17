@@ -1,0 +1,43 @@
+{
+  "task": "C_O2B2_CERTIFICATION",
+  "scope": "certification of the O2b1 best-ranked candidate L1 (and runner-up L2) against the canonical source control SRC: Fock truncation (certified), covariance quadrature (propagated), local direct-D model (location diagnostic), componentwise error budget. No new candidate search, no manuscript, no optimum claim.",
+  "model": {"N": 6.0, "Lambda": 0.5, "s": 3.0, "cB": 1.0},
+  "points": {
+    "L1":  {"aL": 4.7890625, "mag": 1.8140625, "phase": 2.638219114160645,
+            "provenance": "O2A2 shortlist row 1 = O2b1 points.json L1"},
+    "L2":  {"aL": 4.6640625, "mag": 1.8640625, "phase": 2.711281997314977,
+            "provenance": "O2A2 shortlist row 2 = O2b1 points.json L2"},
+    "SRC": {"aL": 38.7005, "mag": 1.0, "phase": 0.0,
+            "provenance": "canonical source detector control (STAGE1A_DECISION.md)"}
+  },
+  "frozen_core": {
+    "path": "reviews/optimization/C_claude/o2b1_handoff/frozen_core_s1a.py",
+    "sha256": "31c926fccb800abfea0bc466315913aa3d65531226e17c18e995539598ce26ea"
+  },
+  "quadrature_production": {"nl": 6000, "nk": 4000, "kmax_fac": 25.0, "lspan": 9.0},
+  "quadrature_variants": {
+    "double_points": {"nl": 12000, "nk": 8000, "kmax_fac": 25.0, "lspan": 9.0},
+    "wide_k":        {"nl": 6000, "nk": 8000, "kmax_fac": 50.0, "lspan": 9.0},
+    "wide_l":        {"nl": 12000, "nk": 4000, "kmax_fac": 25.0, "lspan": 18.0}
+  },
+  "fock": {
+    "construction": "build in enlarged space (nmax + margin) and project to nmax, so the evaluated matrices are the exact projections P rho P required by the gentle-measurement theorem",
+    "margin": 600,
+    "margin_check": 1200,
+    "cutoffs_certify": [1400, 2200, 2600, 3000],
+    "cutoff_quadrature_shift": 1400,
+    "cutoff_stencil": 1000
+  },
+  "stencil": {
+    "points": ["L1", "L2"],
+    "steps": {"aL": 0.0625, "mag": 0.0125, "phase": 0.025},
+    "design": "full 3x3x3 grid in scaled coordinates u_i = delta_i / h_i, quadratic least-squares model (10 coefficients)"
+  },
+  "o2b1_reference_1400": {
+    "L1": 0.0781250049060157, "L2": 0.07815713991441509,
+    "SRC_1000": 0.10100565601651268
+  },
+  "o2b2a_reference_csv": "reviews/optimization/K_kimi/o2b2a_sensitivity/K_O2B2A_RESULTS.csv",
+  "fidelity_precision_digits": 50,
+  "seeds": "none; fully deterministic"
+}
