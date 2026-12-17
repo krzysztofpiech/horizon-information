@@ -1,0 +1,18 @@
+Zachowaj poprzednią odpowiedź M_T4_D1_BLIND_v1 bez żadnych zmian. Teraz porównaj ją z poniższym zapisem równań (13)–(14) arXiv:2512.24424v2. To przepisane równania źródła, nie wyniki innych recenzentów.
+
+Definicje pomocnicze:
+Aplus = α + (α′)*, Aminus = α − (α′)*,
+Bplus = β + (β′)*, Bminus = β − (β′)*.
+Symetryczne macierze L i M mają elementy:
+L11 = |Bplus|² + |Aplus|²
+L12 = 2 Im(ββ′ + αα′)
+L22 = |Bminus|² + |Aminus|²
+M11 = −Re(Bplus Aplus)
+M12 = −Im(βα + β′α′)
+M22 = Re(Bminus Aminus)
+(14) σ_S = (1+2 n_U) I + 2 sinh²(s) L
+(13) σ_E = σ_S + 2 sinh(2s) M
+
+Dla każdej niezależnej składowej obu macierzy zestaw swój wynik, formułę artykułu i różnicę. Jeśli znajdziesz rozbieżność, prześledź pierwsze miejsce, w którym powstaje. Oddziel konwencję bazy od rzeczywistej zmiany przygotowania lub detektora. Ustal, czy konkretna transformacja zachowuje jednocześnie obie macierze lub niezmienniki pary. Oceń, co można i czego nie można wywnioskować bez dalszych obliczeń. Uwzględnij możliwość błędu przepisywania wzorów i wskaż, co sprawdzić w oryginalnym PDF.
+
+Odpowiedz jako M_T4_D1_BLIND_v2. Werdykt dla D1: CORRECT AS USED, CORRECT WITH CAVEAT albo INCORRECT. Nie zmieniaj poprzedniej wersji i nie szukaj recenzji. Zakończ na D1.
